@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:costa-brava-historic-2027@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271101
+SUMMARY:24è Rally Costa Brava Històric
+LOCATION:Sant Feliu de Guíxols\, Catalunya
+DESCRIPTION:Ral·li internacional de regularitat per a vehicles clàssics\,
+  amb sortida a Sant Feliu de Guíxols. Dates per confirmar.\nhttps://www.c
+ arseto.com/events/organisers/club-rallyclassics
+URL:https://trams-cat.netlify.app/ca/costa-brava-historic-2027/
+END:VEVENT
+END:VCALENDAR

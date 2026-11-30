@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:trobada-pais-cava-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:8a Trobada de Cotxes Clàssics del Motor Club País del Cava
+LOCATION:Sant Llorenç d'Hortons\, Catalunya
+DESCRIPTION:Trobada de cotxes de més de 30 anys i models mítics a l'Alt P
+ enedès.\nhttps://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/8
+ a-trobada-de-cotxes-classics-del-motor-club-pais-del-cava/324705.html
+URL:https://trams-cat.netlify.app/ca/trobada-pais-cava-2026/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:trobada-arenys-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:VI Encuentro de vehículos clásicos · Fira de la Llum
+LOCATION:Arenys de Munt\, Catalunya
+DESCRIPTION:Concentración de clásicos dentro de la Fira de la Llum\, con 
+ paradas de Navidad\, talleres y actividades para familias.\nhttps://www.tr
+ ibunamaresme.com/agenda-de-nadal-2026/
+URL:https://trams-cat.netlify.app/es/trobada-arenys-2026/
+END:VEVENT
+END:VCALENDAR

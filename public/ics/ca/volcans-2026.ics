@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:volcans-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:XXII Clàssic dels Volcans
+LOCATION:Olot\, Catalunya
+DESCRIPTION:Ral·li de regularitat per a cotxes i motos clàssics amb base 
+ a Olot\, per carreteres obertes al trànsit. No és de velocitat: guanya q
+ ui manté millor la mitjana.\nhttps://www.cerdanyaracing.com/ca/classic-de
+ ls-volcans/
+URL:https://trams-cat.netlify.app/ca/volcans-2026/
+END:VEVENT
+END:VCALENDAR

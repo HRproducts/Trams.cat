@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:trobada-torrelles-2027@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:11a Trobada de vehicles clàssics
+LOCATION:Aparcament de Catalunya en Miniatura\, Torrelles de Llobregat
+DESCRIPTION:Trobada de cotxes antics\, clàssics i esportius i de motos\, d
+ ins la festa major de Torrelles.\nhttps://www.fcvh.cat/ca/automocio/fcvh/s
+ ortides-concentracions/11a-trobada-de-vehicles-classics/324710.html
+URL:https://trams-cat.netlify.app/ca/trobada-torrelles-2027/
+END:VEVENT
+END:VCALENDAR

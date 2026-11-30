@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:eslalom-lleida-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Eslalon Open 4H Lleida
+LOCATION:Espai Les Firetes\, Lleida
+DESCRIPTION:Eslalon cronometrado en el Espai Les Firetes\, en el centro de 
+ Lleida. Se puede correr con coche de calle y licencia de un día.\nhttps:/
+ /escuderialleida.com/
+URL:https://trams-cat.netlify.app/es/eslalom-lleida-2026/
+END:VEVENT
+END:VCALENDAR

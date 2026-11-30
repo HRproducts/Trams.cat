@@ -1,0 +1,899 @@
+{
+ "checked": "2026-11-29",
+ "events": [
+  {
+   "id": "eslalom-lleida-2026",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "type": "slalom",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Lleida",
+   "venue": "Espai Les Firetes",
+   "name": {
+    "ca": "Eslàlom Open 4H Lleida",
+    "es": "Eslalon Open 4H Lleida"
+   },
+   "desc": {
+    "ca": "Eslàlom cronometrat a l'Espai Les Firetes, al centre de Lleida. Es pot córrer amb cotxe de carrer i llicència d'un dia.",
+    "es": "Eslalon cronometrado en el Espai Les Firetes, en el centro de Lleida. Se puede correr con coche de calle y licencia de un día."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Escuderia Lleida",
+   "src": "https://escuderialleida.com/",
+   "srcName": "Escuderia Lleida",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 0.5817,
+   "lat": 41.6312,
+   "prov": "25",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://escuderialleida.com/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/escuderialleida/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/escuderia.lleida"
+    },
+    {
+     "k": "x",
+     "url": "https://twitter.com/escuderialleida"
+    }
+   ],
+   "photoQ": "Eslàlom Escuderia Lleida"
+  },
+  {
+   "id": "trobada-arenys-2026",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "type": "meet",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Arenys de Munt",
+   "venue": null,
+   "name": {
+    "ca": "VI Trobada de vehicles clàssics · Fira de la Llum",
+    "es": "VI Encuentro de vehículos clásicos · Fira de la Llum"
+   },
+   "desc": {
+    "ca": "Trobada de clàssics dins la Fira de la Llum, amb parades de Nadal, tallers i activitats per a famílies.",
+    "es": "Concentración de clásicos dentro de la Fira de la Llum, con paradas de Navidad, talleres y actividades para familias."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": null,
+   "src": "https://www.tribunamaresme.com/agenda-de-nadal-2026/",
+   "srcName": "Tribuna Maresme",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.5316,
+   "lat": 41.6091,
+   "prov": "08",
+   "links": [],
+   "photoQ": "Trobada vehicles clàssics Arenys de Munt"
+  },
+  {
+   "id": "mercat-osona-2026",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "type": "meet",
+   "place": "circuit",
+   "price": "free",
+   "status": "confirmed",
+   "town": "Vic",
+   "venue": "Circuit d'Osona",
+   "name": {
+    "ca": "Mercat Clàssic i de Competició",
+    "es": "Mercado Clásico y de Competición"
+   },
+   "desc": {
+    "ca": "Fira de vehicles clàssics, competició, recanvis i col·leccionisme al Circuit d'Osona.",
+    "es": "Feria de vehículos clásicos, competición, recambios y coleccionismo en el Circuit d'Osona."
+   },
+   "time": {
+    "ca": "De 10 a 18 h",
+    "es": "De 10 a 18 h"
+   },
+   "entry": null,
+   "priceNote": {
+    "ca": "Entrada gratuïta",
+    "es": "Entrada gratuita"
+   },
+   "priceWhy": null,
+   "org": "Escuderia Osona i Circuit d'Osona",
+   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/mercat-classic-i-de-competicio-al-circuit-dosona/323149.html",
+   "srcName": "FCVH",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.2343,
+   "lat": 41.922,
+   "prov": "08",
+   "links": [],
+   "photoQ": "Mercat Clàssic i de Competició Circuit d'Osona"
+  },
+  {
+   "id": "rallysprint-racc-2026",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "type": "rallysprint",
+   "place": "circuit",
+   "price": "paid",
+   "status": "confirmed",
+   "town": "Montmeló",
+   "venue": "Circuit de Barcelona-Catalunya",
+   "name": {
+    "ca": "7è Ral·lisprint RACC Circuit de Barcelona-Catalunya",
+    "es": "7º Rallysprint RACC Circuit de Barcelona-Catalunya"
+   },
+   "desc": {
+    "ca": "Última prova del Trofeu de Catalunya de Ral·lisprints d'asfalt, dins del circuit. Els ingressos van a La Marató de 3Cat.",
+    "es": "Última prueba del Trofeo de Catalunya de Rallysprints de asfalto, dentro del circuito. Los ingresos van a La Marató de 3Cat."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": {
+    "ca": "Des de 5 € (diumenge 13)",
+    "es": "Desde 5 € (domingo 13)"
+   },
+   "priceWhy": null,
+   "org": "RACC Motor Sport",
+   "src": "https://motorsport.racc.es/rallysprint-racc/2026/",
+   "srcName": "RACC Motorsport",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.2611,
+   "lat": 41.57,
+   "prov": "08",
+   "links": [
+    {
+     "k": "tickets",
+     "url": "https://tickets.oneboxtds.com/circuitcat/events"
+    },
+    {
+     "k": "doc",
+     "url": "https://motorsport.racc.es/rallysprint-racc/2026/informacion-practica.php",
+     "label": {
+      "ca": "Informació pràctica",
+      "es": "Información práctica"
+     }
+    },
+    {
+     "k": "web",
+     "url": "https://www.circuitcat.com/es/eventos/rallysprint-racc-circuit-de-barcelona-catalunya-2026/",
+     "label": {
+      "ca": "Web del Circuit",
+      "es": "Web del Circuit"
+     }
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/rallyracc/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/RallyRaccCatalunya"
+    },
+    {
+     "k": "x",
+     "url": "https://twitter.com/RallyRACC"
+    },
+    {
+     "k": "yt",
+     "url": "https://www.youtube.com/user/ClubRACC"
+    }
+   ],
+   "photoQ": "RallySprint RACC Circuit de Barcelona-Catalunya"
+  },
+  {
+   "id": "slalom-osona-2026",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "type": "slalom",
+   "place": "circuit",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Vic",
+   "venue": "Circuit d'Osona",
+   "name": {
+    "ca": "I Slalom Clàssic Osona",
+    "es": "I Slalom Clásico Osona"
+   },
+   "desc": {
+    "ca": "Eslàlom per a cotxes clàssics al Circuit d'Osona, el mateix dia i al mateix lloc que el Mercat Clàssic.",
+    "es": "Eslalon para coches clásicos en el Circuit d'Osona, el mismo día y en el mismo lugar que el Mercado Clásico."
+   },
+   "time": {
+    "ca": "De 9 a 15 h",
+    "es": "De 9 a 15 h"
+   },
+   "entry": {
+    "ca": "Inscripció: 140 € per vehicle.",
+    "es": "Inscripción: 140 € por vehículo."
+   },
+   "priceNote": null,
+   "priceWhy": {
+    "ca": "Coincideix amb el Mercat Clàssic, que té entrada gratuïta al mateix circuit. El preu per veure l'eslàlom no està confirmat.",
+    "es": "Coincide con el Mercado Clásico, que tiene entrada gratuita en el mismo circuito. El precio para ver el eslalon no está confirmado."
+   },
+   "org": "Classics Rent Services",
+   "src": "https://www.classicsrentservices.com/es/",
+   "srcName": "Classics Rent Services",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.2343,
+   "lat": 41.922,
+   "prov": "08",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://www.classicsrentservices.com/es/calendario-de-competiciones/i-slalom-classic-osona/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/classicsrentservices/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/crsacve/"
+    }
+   ],
+   "photoQ": "Slalom clàssic Circuit d'Osona"
+  },
+  {
+   "id": "volcans-2026",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "type": "regularity",
+   "place": "road",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Olot",
+   "venue": null,
+   "name": {
+    "ca": "XXII Clàssic dels Volcans",
+    "es": "XXII Clàssic dels Volcans"
+   },
+   "desc": {
+    "ca": "Ral·li de regularitat per a cotxes i motos clàssics amb base a Olot, per carreteres obertes al trànsit. No és de velocitat: guanya qui manté millor la mitjana.",
+    "es": "Rally de regularidad para coches y motos clásicos con base en Olot, por carreteras abiertas al tráfico. No es de velocidad: gana quien mantiene mejor la media."
+   },
+   "time": null,
+   "entry": {
+    "ca": "Vehicles fabricats entre 1947 i 1999.",
+    "es": "Vehículos fabricados entre 1947 y 1999."
+   },
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Cerdanya Racing",
+   "src": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/",
+   "srcName": "Cerdanya Racing",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.4954,
+   "lat": 42.1746,
+   "prov": "17",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/"
+    },
+    {
+     "k": "doc",
+     "url": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/informacio/",
+     "label": {
+      "ca": "Informació de la prova",
+      "es": "Información de la prueba"
+     }
+    },
+    {
+     "k": "form",
+     "url": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/inscripcions-xxii-classic-dels-volcans/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/cerdanyaracing/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/Cerdanya-Racing-Club-Esportiu-1546700215631577/"
+    },
+    {
+     "k": "x",
+     "url": "https://twitter.com/cerdanyar"
+    }
+   ],
+   "photoQ": "Clàssic dels Volcans Olot"
+  },
+  {
+   "id": "trobada-pais-cava-2026",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "type": "meet",
+   "place": "tbc",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Sant Llorenç d'Hortons",
+   "venue": null,
+   "name": {
+    "ca": "8a Trobada de Cotxes Clàssics del Motor Club País del Cava",
+    "es": "8º Encuentro de Coches Clásicos del Motor Club País del Cava"
+   },
+   "desc": {
+    "ca": "Trobada de cotxes de més de 30 anys i models mítics a l'Alt Penedès.",
+    "es": "Concentración de coches de más de 30 años y modelos míticos en el Alt Penedès."
+   },
+   "time": null,
+   "entry": {
+    "ca": "Inscripció de vehicles: 12 €.",
+    "es": "Inscripción de vehículos: 12 €."
+   },
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Motor Club País del Cava",
+   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/8a-trobada-de-cotxes-classics-del-motor-club-pais-del-cava/324705.html",
+   "srcName": "FCVH",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 1.8349,
+   "lat": 41.4701,
+   "prov": "08",
+   "links": [],
+   "photoQ": "Trobada cotxes clàssics Sant Llorenç d'Hortons"
+  },
+  {
+   "id": "trobada-santa-coloma-2026",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "type": "meet",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Santa Coloma de Queralt",
+   "venue": "Plaça Major",
+   "name": {
+    "ca": "Trobada solidària de clàssics per La Marató",
+    "es": "Encuentro solidario de clásicos por La Marató"
+   },
+   "desc": {
+    "ca": "Trobada de vehicles de més de 30 anys a la Plaça Major. Esmorzar solidari de 10 €, dels quals 3 € van a La Marató de 3Cat.",
+    "es": "Concentración de vehículos de más de 30 años en la Plaça Major. Desayuno solidario de 10 €, de los que 3 € van a La Marató de 3Cat."
+   },
+   "time": {
+    "ca": "De 10 a 13 h",
+    "es": "De 10 a 13 h"
+   },
+   "entry": {
+    "ca": "Inscripció obligatòria fins al 6 de desembre.",
+    "es": "Inscripción obligatoria hasta el 6 de diciembre."
+   },
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Club Clàssics Barcelona Ciutat",
+   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/trobada-solidaria-de-vehicles-classics-a-benefici-de-la-marato-de-3cat/324709.html",
+   "srcName": "FCVH",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 1.3959,
+   "lat": 41.5462,
+   "prov": "43",
+   "links": [],
+   "photoQ": "Trobada vehicles clàssics Santa Coloma de Queralt"
+  },
+  {
+   "id": "eslalom-montblanc-2026",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "type": "slalom",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Montblanc",
+   "venue": "Avinguda Manel Ribé",
+   "name": {
+    "ca": "3r Eslàlom de Nadal",
+    "es": "3er Eslalon de Navidad"
+   },
+   "desc": {
+    "ca": "Eslàlom cronometrat a l'avinguda Manel Ribé: dues mànegues d'entrenament i tres de cursa, seguides.",
+    "es": "Eslalon cronometrado en la avenida Manel Ribé: dos mangas de entrenamiento y tres de carrera, seguidas."
+   },
+   "time": {
+    "ca": "Mànegues des de les 10 h · premis a les 13.45 h",
+    "es": "Mangas desde las 10 h · premios a las 13.45 h"
+   },
+   "entry": {
+    "ca": "Inscripcions fins al 13 de desembre a les 20 h.",
+    "es": "Inscripciones hasta el 13 de diciembre a las 20 h."
+   },
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Escuderia Tramsport",
+   "src": "https://escuderiatram.com/2026/11/02/3r-eslalom-de-nadal-montblanc/",
+   "srcName": "Escuderia Tramsport",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 1.1552,
+   "lat": 41.3627,
+   "prov": "43",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://escuderiatram.com/2026/11/02/3r-eslalom-de-nadal-montblanc/"
+    },
+    {
+     "k": "doc",
+     "url": "https://escuderiatram.com/wp-content/uploads/2026/11/Programa-Horari_v1.pdf",
+     "label": {
+      "ca": "Programa i horaris",
+      "es": "Programa y horarios"
+     }
+    },
+    {
+     "k": "doc",
+     "url": "https://escuderiatram.com/wp-content/uploads/2026/11/Planell-del-Recorregut.pdf",
+     "label": {
+      "ca": "Plànol del recorregut",
+      "es": "Plano del recorrido"
+     }
+    }
+   ],
+   "photoQ": "Eslàlom de Nadal Montblanc"
+  },
+  {
+   "id": "vespes-ripollet-2026",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "type": "meet",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Ripollet",
+   "venue": "Recinte firal",
+   "name": {
+    "ca": "11a Trobada de Vespes i Sidecars",
+    "es": "11º Encuentro de Vespas y Sidecares"
+   },
+   "desc": {
+    "ca": "Trobada d'escúters clàssics i sidecars al recinte firal, amb ruta, sortejos i entrega de premis.",
+    "es": "Encuentro de escúteres clásicos y sidecares en el recinto ferial, con ruta, sorteos y entrega de premios."
+   },
+   "time": {
+    "ca": "9 h concentració · 10–12 h ruta · 13 h premis",
+    "es": "9 h concentración · 10–12 h ruta · 13 h premios"
+   },
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Motor Club Clàssics Ripollet i Vespa Club Ripollet",
+   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/11a-trobada-de-vespes-i-sidecars/324687.html",
+   "srcName": "FCVH",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.1549,
+   "lat": 41.4992,
+   "prov": "08",
+   "links": [
+    {
+     "k": "form",
+     "url": "https://forms.gle/gu8pFxgdVsBgn95J7"
+    }
+   ],
+   "photoQ": "Trobada vespes Ripollet"
+  },
+  {
+   "id": "rubio-nadal-2026",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "type": "meet",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Rubió",
+   "venue": null,
+   "name": {
+    "ca": "Fira de Nadal i Trobada de Cotxes Clàssics",
+    "es": "Feria de Navidad y Encuentro de Coches Clásicos"
+   },
+   "desc": {
+    "ca": "Trobada no competitiva dins la Fira de Nadal de Rubió, amb una ruta nova i entrega de diplomes.",
+    "es": "Encuentro no competitivo dentro de la Feria de Navidad de Rubió, con una ruta nueva y entrega de diplomas."
+   },
+   "time": {
+    "ca": "8 h concentració · 11 h sortida de la ruta",
+    "es": "8 h concentración · 11 h salida de la ruta"
+   },
+   "entry": {
+    "ca": "Inscripció gratuïta per a vehicles matriculats abans de 1995, fins al 15 de desembre.",
+    "es": "Inscripción gratuita para vehículos matriculados antes de 1995, hasta el 15 de diciembre."
+   },
+   "priceNote": null,
+   "priceWhy": null,
+   "org": null,
+   "src": "https://www.festacatalunya.cat/index.php/fires/fires-fires-tradicionals/fira-de-nadal-i-trobada-de-cotxes-classics-a-rubio",
+   "srcName": "Festacatalunya",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 1.5748,
+   "lat": 41.6567,
+   "prov": "08",
+   "links": [],
+   "photoQ": "Trobada cotxes clàssics Rubió"
+  },
+  {
+   "id": "hivern-2027",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "type": "regularity",
+   "place": "road",
+   "price": "likely",
+   "status": "provisional",
+   "town": "Viladrau",
+   "venue": null,
+   "name": {
+    "ca": "23è Rallye d'Hivern",
+    "es": "23º Rallye d'Hivern"
+   },
+   "desc": {
+    "ca": "El ral·li de regularitat per a clàssics que obre la temporada, per carreteres del Montseny i les Guilleries amb base a Viladrau.",
+    "es": "El rally de regularidad para clásicos que abre la temporada, por carreteras del Montseny y las Guilleries con base en Viladrau."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "RallyClassics",
+   "src": "https://rallyguide.com/en/rallies/calendar-2027",
+   "srcName": "Rallyguide",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.3724,
+   "lat": 41.8451,
+   "prov": "17",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://rallyclassics.club/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/rallyclassics/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/RallyCostaBrava"
+    },
+    {
+     "k": "x",
+     "url": "https://x.com/rallyclassics"
+    }
+   ],
+   "photoQ": "Rallye d'Hivern Viladrau"
+  },
+  {
+   "id": "trobada-torrelles-2027",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "type": "meet",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Torrelles de Llobregat",
+   "venue": "Aparcament de Catalunya en Miniatura",
+   "name": {
+    "ca": "11a Trobada de vehicles clàssics",
+    "es": "11º Encuentro de vehículos clásicos"
+   },
+   "desc": {
+    "ca": "Trobada de cotxes antics, clàssics i esportius i de motos, dins la festa major de Torrelles.",
+    "es": "Concentración de coches antiguos, clásicos y deportivos y de motos, dentro de la fiesta mayor de Torrelles."
+   },
+   "time": {
+    "ca": "A partir de les 10 h",
+    "es": "A partir de las 10 h"
+   },
+   "entry": {
+    "ca": "Inscripció: 10 € amb esmorzar. Màxim 200 vehicles.",
+    "es": "Inscripción: 10 € con desayuno. Máximo 200 vehículos."
+   },
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Escuderia Motor Torrelles",
+   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/11a-trobada-de-vehicles-classics/324710.html",
+   "srcName": "FCVH",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 1.972,
+   "lat": 41.3566,
+   "prov": "08",
+   "links": [
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/TrobadaClassicsTorrelles"
+    },
+    {
+     "k": "form",
+     "url": "https://forms.gle/eUiySiPPRuNQEnQe6"
+    }
+   ],
+   "photoQ": "Trobada clàssics Torrelles de Llobregat"
+  },
+  {
+   "id": "montecarlo-historique-2027",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "type": "regularity",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Barcelona",
+   "venue": null,
+   "name": {
+    "ca": "29è Rallye Monte-Carlo Historique: sortida de Barcelona",
+    "es": "29º Rallye Monte-Carlo Historique: salida de Barcelona"
+   },
+   "desc": {
+    "ca": "Barcelona és una de les quatre ciutats de sortida d'aquest ral·li de regularitat per a cotxes que van córrer el Montecarlo entre 1911 i 1986. El lloc i l'hora encara no s'han publicat (el 2026 va sortir de l'avinguda de la Catedral).",
+    "es": "Barcelona es una de las cuatro ciudades de salida de este rally de regularidad para coches que corrieron el Montecarlo entre 1911 y 1986. El lugar y la hora aún no se han publicado (en 2026 salió de la avenida de la Catedral)."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Automobile Club de Monaco",
+   "src": "https://acm.mc/en/category/edition-en/rallye-monte-carlo-historique-en",
+   "srcName": "Automobile Club de Monaco",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.1514,
+   "lat": 41.4004,
+   "prov": "08",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://acm.mc/en/epreuves/rallye-monte-carlo-historique/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/automobileclubmonaco/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/automobileclubmonacoMC"
+    },
+    {
+     "k": "x",
+     "url": "https://twitter.com/ACM_Media"
+    },
+    {
+     "k": "yt",
+     "url": "https://www.youtube.com/user/ACMMonaco"
+    }
+   ],
+   "photoQ": "Rallye Monte-Carlo Historique Barcelona"
+  },
+  {
+   "id": "lloret-2027",
+   "start": "2027-02-12",
+   "end": "2027-02-14",
+   "type": "rally",
+   "place": "road",
+   "price": "likely",
+   "status": "provisional",
+   "town": "Lloret de Mar",
+   "venue": null,
+   "name": {
+    "ca": "14è Rally Lloret de Mar",
+    "es": "14º Rally Lloret de Mar"
+   },
+   "desc": {
+    "ca": "Ral·li de velocitat i regularitat per a cotxes moderns, clàssics i Legend, en trams tancats de les comarques gironines. El podi i el parc tancat solen ser al passeig Marítim.",
+    "es": "Rally de velocidad y regularidad para coches modernos, clásicos y Legend, en tramos cerrados de las comarcas gerundenses. El podio y el parque cerrado suelen estar en el paseo Marítimo."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "V-Line Org.",
+   "src": "https://www.vlineorg.com/en/",
+   "srcName": "V-Line Org.",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.8343,
+   "lat": 41.7228,
+   "prov": "17",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://www.vlineorg.com/en/rally-lloret-de-mar/"
+    },
+    {
+     "k": "photos",
+     "url": "https://www.flickr.com/photos/vlineorg/albums"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/vlineorg/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/vlineorg"
+    },
+    {
+     "k": "x",
+     "url": "https://x.com/rallylloret"
+    },
+    {
+     "k": "yt",
+     "url": "https://www.youtube.com/user/vlineorg"
+    }
+   ],
+   "photoQ": "Rally Lloret de Mar"
+  },
+  {
+   "id": "costa-brava-2027",
+   "start": "2027-03-11",
+   "end": "2027-03-13",
+   "type": "historic",
+   "place": "road",
+   "price": "likely",
+   "status": "provisional",
+   "town": "Girona",
+   "venue": null,
+   "name": {
+    "ca": "75è Rally KH-7 Costa Brava",
+    "es": "75º Rally KH-7 Costa Brava"
+   },
+   "desc": {
+    "ca": "Edició del 75è aniversari del ral·li més antic d'Espanya, per a cotxes històrics, amb base a Girona.",
+    "es": "Edición del 75 aniversario del rally más antiguo de España, para coches históricos, con base en Girona."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "RallyClassics",
+   "src": "https://rallyclassics.club/en/fecha-poster-75-rally-kh-7-costa-brava/",
+   "srcName": "RallyClassics",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 2.833,
+   "lat": 41.9824,
+   "prov": "17",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://rallyclassics.club/fecha-poster-75-rally-kh-7-costa-brava/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/rallyclassics/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/RallyCostaBrava"
+    },
+    {
+     "k": "x",
+     "url": "https://twitter.com/rallycostabrava"
+    }
+   ],
+   "photoQ": "Rally Costa Brava Girona"
+  },
+  {
+   "id": "rallyracc-2027",
+   "start": "2027-10-23",
+   "end": "2027-10-24",
+   "type": "rally",
+   "place": "road",
+   "price": "likely",
+   "status": "provisional",
+   "town": "Salou",
+   "venue": null,
+   "name": {
+    "ca": "RallyRACC Catalunya 2027",
+    "es": "RallyRACC Catalunya 2027"
+   },
+   "desc": {
+    "ca": "Prova final del Supercampionat d'Espanya de Ral·lis 2027, sobre asfalt. La seu habitual és Salou, però per al 2027 encara no està confirmada.",
+    "es": "Prueba final del Supercampeonato de España de Rallyes 2027, sobre asfalto. La sede habitual es Salou, pero para 2027 aún no está confirmada."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "RACC",
+   "src": "https://www.rallyeshillclimbs.com/post/s-cer-2027-calendario-calendar",
+   "srcName": "Rallyes & Hillclimbs",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 1.1451,
+   "lat": 41.0792,
+   "prov": "43",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://www.rallyracc.com/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/rallyracc/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/RallyRaccCatalunya"
+    },
+    {
+     "k": "x",
+     "url": "https://twitter.com/RallyRACC"
+    },
+    {
+     "k": "yt",
+     "url": "https://www.youtube.com/user/ClubRACC"
+    }
+   ],
+   "photoQ": "RallyRACC Catalunya Costa Daurada"
+  },
+  {
+   "id": "costa-brava-historic-2027",
+   "start": "2027-10-28",
+   "end": "2027-10-31",
+   "type": "regularity",
+   "place": "road",
+   "price": "likely",
+   "status": "provisional",
+   "town": "Sant Feliu de Guíxols",
+   "venue": null,
+   "name": {
+    "ca": "24è Rally Costa Brava Històric",
+    "es": "24º Rally Costa Brava Històric"
+   },
+   "desc": {
+    "ca": "Ral·li internacional de regularitat per a vehicles clàssics, amb sortida a Sant Feliu de Guíxols. Dates per confirmar.",
+    "es": "Rally internacional de regularidad para vehículos clásicos, con salida en Sant Feliu de Guíxols. Fechas por confirmar."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "RallyClassics",
+   "src": "https://www.carseto.com/events/organisers/club-rallyclassics",
+   "srcName": "Carseto",
+   "more": [],
+   "checked": "2026-11-29",
+   "lon": 3.0105,
+   "lat": 41.7825,
+   "prov": "17",
+   "links": [
+    {
+     "k": "web",
+     "url": "https://rallyclassics.club/"
+    },
+    {
+     "k": "ig",
+     "url": "https://www.instagram.com/rallyclassics/"
+    },
+    {
+     "k": "fb",
+     "url": "https://www.facebook.com/RallyCostaBrava"
+    },
+    {
+     "k": "x",
+     "url": "https://x.com/rallyclassics"
+    }
+   ],
+   "photoQ": "Rally Costa Brava Històric"
+  }
+ ]
+}

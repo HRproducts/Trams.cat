@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rallyracc-2027@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271025
+SUMMARY:RallyRACC Catalunya 2027
+LOCATION:Salou\, Catalunya
+DESCRIPTION:Prova final del Supercampionat d'Espanya de Ral·lis 2027\, sob
+ re asfalt. La seu habitual és Salou\, però per al 2027 encara no està c
+ onfirmada.\nhttps://www.rallyeshillclimbs.com/post/s-cer-2027-calendario-c
+ alendar
+URL:https://trams-cat.netlify.app/ca/rallyracc-2027/
+END:VEVENT
+END:VCALENDAR

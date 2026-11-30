@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:trobada-santa-coloma-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Encuentro solidario de clásicos por La Marató
+LOCATION:Plaça Major\, Santa Coloma de Queralt
+DESCRIPTION:Concentración de vehículos de más de 30 años en la Plaça M
+ ajor. Desayuno solidario de 10 €\, de los que 3 € van a La Marató de 
+ 3Cat.\nhttps://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/trob
+ ada-solidaria-de-vehicles-classics-a-benefici-de-la-marato-de-3cat/324709.
+ html
+URL:https://trams-cat.netlify.app/es/trobada-santa-coloma-2026/
+END:VEVENT
+END:VCALENDAR

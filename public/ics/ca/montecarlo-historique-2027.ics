@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:montecarlo-historique-2027@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:29è Rallye Monte-Carlo Historique: sortida de Barcelona
+LOCATION:Barcelona\, Catalunya
+DESCRIPTION:Barcelona és una de les quatre ciutats de sortida d'aquest ral
+ ·li de regularitat per a cotxes que van córrer el Montecarlo entre 1911 
+ i 1986. El lloc i l'hora encara no s'han publicat (el 2026 va sortir de l'
+ avinguda de la Catedral).\nhttps://acm.mc/en/category/edition-en/rallye-mo
+ nte-carlo-historique-en
+URL:https://trams-cat.netlify.app/ca/montecarlo-historique-2027/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:slalom-osona-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:I Slalom Clásico Osona
+LOCATION:Circuit d'Osona\, Vic
+DESCRIPTION:Eslalon para coches clásicos en el Circuit d'Osona\, el mismo 
+ día y en el mismo lugar que el Mercado Clásico.\nhttps://www.classicsren
+ tservices.com/es/
+URL:https://trams-cat.netlify.app/es/slalom-osona-2026/
+END:VEVENT
+END:VCALENDAR

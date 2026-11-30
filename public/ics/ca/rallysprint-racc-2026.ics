@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rallysprint-racc-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:7è Ral·lisprint RACC Circuit de Barcelona-Catalunya
+LOCATION:Circuit de Barcelona-Catalunya\, Montmeló
+DESCRIPTION:Última prova del Trofeu de Catalunya de Ral·lisprints d'asfal
+ t\, dins del circuit. Els ingressos van a La Marató de 3Cat.\nhttps://mot
+ orsport.racc.es/rallysprint-racc/2026/
+URL:https://trams-cat.netlify.app/ca/rallysprint-racc-2026/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vespes-ripollet-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:11º Encuentro de Vespas y Sidecares
+LOCATION:Recinte firal\, Ripollet
+DESCRIPTION:Encuentro de escúteres clásicos y sidecares en el recinto fer
+ ial\, con ruta\, sorteos y entrega de premios.\nhttps://www.fcvh.cat/ca/au
+ tomocio/fcvh/sortides-concentracions/11a-trobada-de-vespes-i-sidecars/3246
+ 87.html
+URL:https://trams-cat.netlify.app/es/vespes-ripollet-2026/
+END:VEVENT
+END:VCALENDAR

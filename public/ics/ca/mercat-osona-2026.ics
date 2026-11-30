@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mercat-osona-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Mercat Clàssic i de Competició
+LOCATION:Circuit d'Osona\, Vic
+DESCRIPTION:Fira de vehicles clàssics\, competició\, recanvis i col·lecc
+ ionisme al Circuit d'Osona.\nhttps://www.fcvh.cat/ca/automocio/fcvh/sortid
+ es-concentracions/mercat-classic-i-de-competicio-al-circuit-dosona/323149.
+ html
+URL:https://trams-cat.netlify.app/ca/mercat-osona-2026/
+END:VEVENT
+END:VCALENDAR

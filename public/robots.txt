@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /ics/
+
+Sitemap: https://trams-cat.netlify.app/sitemap.xml

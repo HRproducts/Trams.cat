@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:eslalom-montblanc-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:3er Eslalon de Navidad
+LOCATION:Avinguda Manel Ribé\, Montblanc
+DESCRIPTION:Eslalon cronometrado en la avenida Manel Ribé: dos mangas de e
+ ntrenamiento y tres de carrera\, seguidas.\nhttps://escuderiatram.com/2026
+ /11/02/3r-eslalom-de-nadal-montblanc/
+URL:https://trams-cat.netlify.app/es/eslalom-montblanc-2026/
+END:VEVENT
+END:VCALENDAR

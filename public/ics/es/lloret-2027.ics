@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lloret-2027@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+SUMMARY:14º Rally Lloret de Mar
+LOCATION:Lloret de Mar\, Catalunya
+DESCRIPTION:Rally de velocidad y regularidad para coches modernos\, clásic
+ os y Legend\, en tramos cerrados de las comarcas gerundenses. El podio y e
+ l parque cerrado suelen estar en el paseo Marítimo.\nhttps://www.vlineorg
+ .com/en/
+URL:https://trams-cat.netlify.app/es/lloret-2027/
+END:VEVENT
+END:VCALENDAR

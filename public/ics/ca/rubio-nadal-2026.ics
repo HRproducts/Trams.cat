@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rubio-nadal-2026@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Fira de Nadal i Trobada de Cotxes Clàssics
+LOCATION:Rubió\, Catalunya
+DESCRIPTION:Trobada no competitiva dins la Fira de Nadal de Rubió\, amb un
+ a ruta nova i entrega de diplomes.\nhttps://www.festacatalunya.cat/index.p
+ hp/fires/fires-fires-tradicionals/fira-de-nadal-i-trobada-de-cotxes-classi
+ cs-a-rubio
+URL:https://trams-cat.netlify.app/ca/rubio-nadal-2026/
+END:VEVENT
+END:VCALENDAR

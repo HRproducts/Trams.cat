@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:costa-brava-2027@trams.cat
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270314
+SUMMARY:75è Rally KH-7 Costa Brava
+LOCATION:Girona\, Catalunya
+DESCRIPTION:Edició del 75è aniversari del ral·li més antic d'Espanya\, 
+ per a cotxes històrics\, amb base a Girona.\nhttps://rallyclassics.club/e
+ n/fecha-poster-75-rally-kh-7-costa-brava/
+URL:https://trams-cat.netlify.app/ca/costa-brava-2027/
+END:VEVENT
+END:VCALENDAR

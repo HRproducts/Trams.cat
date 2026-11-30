@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Ral·lis, ral·lisprints, regularitat, eslàloms i trobades de clàssics a Catalunya, en un mapa i un calendari.">
+<title>Trams.cat · Ral·lis i motor a Catalunya: mapa i calendari</title>
+<!--SEO-->
+<link rel="canonical" href="https://trams-cat.netlify.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trams.cat">
+<meta property="og:title" content="Trams.cat · Ral·lis i motor a Catalunya">
+<meta property="og:description" content="Ral·lis, ral·lisprints, regularitat, eslàloms i trobades de clàssics a Catalunya, en un mapa i un calendari.">
+<meta property="og:url" content="https://trams-cat.netlify.app/">
+<meta property="og:image" content="https://trams-cat.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Trams.cat", "url": "https://trams-cat.netlify.app/", "inLanguage": ["ca", "es"], "description": "Ral·lis, ral·lisprints, regularitat, eslàloms i trobades de clàssics a Catalunya, en un mapa i un calendari."}</script>
+<!--/SEO-->
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+/* VOICE everyday: motor fans planning a day out, plain and quick
+   IDEA a rally road book and timing board: date tiles, stage red, short route notes
+   PICTURE the map of Catalonia with every event pinned by price, plus an illustrated scene for each kind of event
+   COLOUR always light (the owner asked for it): white ground, near-black ink, stage red, green/orange/grey for price
+   TYPE Barlow Condensed for titles and dates + Barlow for text
+   LAYOUT laptop: title, tools and list left, sticky map right; phone: title, map band, tools, list */
+:root{color-scheme:light;--bg:#fff;--sf:#f3f4f5;--sf2:#e7eaec;--ink:#111417;--mut:#56606a;--line:#dde1e4;--acc:#d7191c;--acc-ink:#fff;--acc-soft:#fde9e9;
+--free:#0b7a43;--paid:#b34700;--unk:#65707a;--sea:#d4e6f1;--out:#ecebe6;--land:#fff;--mesh:#e8ebed;--bord:#8a949b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:2px}
+[hidden]{display:none!important}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;text-decoration:none;font:800 26px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.brand .bt span{color:var(--mut);font-weight:700}
+.logo{width:30px;height:30px;flex:none}
+.navl{border:0;background:none;font-weight:600;color:var(--mut);padding:8px 4px;min-height:40px}
+.navl:hover{color:var(--ink)}
+@media(max-width:479px){.navl{display:none}}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:36px;font-weight:700;font-size:14px;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "map" "tools" "content";gap:16px;padding-top:18px;padding-bottom:36px}
+.intro{grid-area:intro}.mapcol{grid-area:map}.tools{grid-area:tools}.content{grid-area:content}
+h1{font:800 clamp(34px,4.6vw,48px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 14px;color:var(--mut);max-width:60ch;font-size:17px}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 12px}
+.next:hover{border-color:var(--acc)}
+.nx{display:grid;gap:1px}
+.nx .k{font-size:13px;font-weight:700;color:var(--acc)}
+.nx .n{font-weight:700;font-size:17px;line-height:1.25}
+.nx .w{font-size:14px;color:var(--mut)}
+.tile{display:grid;width:64px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;text-align:center;background:var(--bg);align-self:start}
+.tile .wd{background:var(--acc);color:var(--acc-ink);font:700 12px/1 Barlow,sans-serif;padding:4px 2px;white-space:nowrap}
+.tile .d{font:800 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;padding-top:6px;white-space:nowrap}
+.tile .d.r{font-size:21px;padding-top:9px}
+.tile .m{font:600 12px/1 Barlow,sans-serif;color:var(--mut);padding:3px 2px 7px;white-space:nowrap}
+.tile.s{width:54px}.tile.s .d{font-size:24px}.tile.s .d.r{font-size:17px}
+.searchrow{display:flex;gap:8px}
+.search{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:48px;background:var(--bg);color:var(--mut)}
+.search:focus-within{border-color:var(--ink)}
+.search input{flex:1;width:100%;border:0;background:none;outline:none;font-size:16px;color:var(--ink);min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 14px;min-height:48px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.pri:hover{background:#b8141a}
+.badge{background:var(--acc);color:var(--acc-ink);border-radius:999px;font-size:12px;line-height:20px;min-width:20px;padding:0 6px;text-align:center}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin-top:8px}
+@media(min-width:600px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:42px;font-weight:600;font-size:15px;white-space:nowrap}
+.chip .i{width:16px;height:16px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc-soft);color:#a8121a;border-color:#ec9a9d}
+.viewbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--sf);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;padding:0 14px;min-height:40px;font-weight:700;display:inline-flex;align-items:center;gap:7px;color:var(--mut)}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.sort{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.sort select{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px;min-height:40px;font-size:15px;color:var(--ink)}
+.count{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:15px}
+.tok{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:var(--sf2);padding:0 8px 0 11px;min-height:32px;font-size:14px;font-weight:600}
+.tok .i{width:14px;height:14px}
+.month{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.month h2{margin:0;font:800 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.month span{font-size:14px;color:var(--mut);white-space:nowrap}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 6px}
+.card:hover{background:var(--sf)}
+.thumb{display:none}
+@media(min-width:600px){.card{grid-template-columns:auto minmax(0,1fr) 136px}.thumb{display:block;width:136px;height:90px;border-radius:10px;overflow:hidden;align-self:start;background:var(--sf)}.thumb svg{display:block;width:100%;height:100%}}
+.ttl{display:block;font-weight:700;font-size:18px;line-height:1.25}
+.where{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:15px;color:var(--mut)}
+.where .i{width:15px;height:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:5px 9px;font-size:13px;font-weight:600;line-height:1.1;background:var(--sf);white-space:nowrap}
+.tag .i{width:14px;height:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.pr-free,.pr-likely{color:var(--free)}.pr-paid{color:var(--paid)}.pr-unknown{color:var(--unk)}
+.pr-likely .dot,.dot.pr-likely{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.tag.pr-free{background:color-mix(in srgb,var(--free) 13%,transparent)}
+.tag.pr-likely{background:transparent;outline:1.5px dashed color-mix(in srgb,var(--free) 75%,transparent);outline-offset:-1.5px}
+.tag.pr-paid{background:color-mix(in srgb,var(--paid) 14%,transparent)}
+.tag.pr-unknown{background:var(--sf);color:var(--mut)}
+.tag.st-prov{background:transparent;color:var(--paid);outline:1.5px solid currentColor;outline-offset:-1.5px}
+.when{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+.empty{padding:26px 4px;color:var(--mut)}
+.empty p{margin:0 0 6px}
+.empty .btn{margin:10px 8px 0 0}
+.mapcard{position:relative;display:flex;flex-direction:column;height:clamp(280px,42svh,440px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--out)}
+@media(min-width:960px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto 1fr;grid-template-areas:"intro map" "tools map" "content map";column-gap:32px;row-gap:14px;padding-top:24px}.mapcard{position:sticky;top:72px;height:calc(100svh - 88px);min-height:520px}}
+.mapbox{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#map:active{cursor:grabbing}
+@media(min-width:960px){#map{touch-action:none}}
+.mapcard.full{position:fixed;inset:0;z-index:40;height:auto;min-height:0;border:0;border-radius:0}
+.mapcard.full #map{touch-action:none}
+.out{fill:var(--out)}.sea{fill:var(--sea)}
+.land{fill:var(--land);stroke:var(--bord);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mesh{fill:none;stroke:var(--mesh);stroke-width:.8;vector-effect:non-scaling-stroke}
+.provb{fill:none;stroke:var(--bord);stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.clab circle{fill:var(--mut)}
+.clab text{font:600 12px Barlow,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round}
+.clab.t1 text{font-size:13.5px;font-weight:700;fill:var(--ink)}
+.clab.t1 circle{fill:var(--ink)}
+#cl .t2{display:none}#cl.zin .t2{display:inline}
+#cl .clab.hid{display:none}
+.rlab text{font:italic 500 13px Barlow,sans-serif;fill:var(--mut);text-anchor:middle}
+.pin{cursor:pointer;outline:none}
+.pin .hit{fill:transparent}
+.pin .halo{fill:var(--acc);opacity:0}
+.pin.sel .halo,.pin.hot .halo{opacity:.3}
+.pin:focus-visible .halo{opacity:.45}
+.pin .b{stroke:var(--bg);stroke-width:2.5}
+.pin text{font:700 12px Barlow,sans-serif;fill:var(--bg);text-anchor:middle}
+.mctl{position:absolute;top:10px;right:10px;display:grid;gap:6px;z-index:2}
+.mctl button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:0}
+@media(min-width:960px){#mFull{display:none}}
+.mhint{position:absolute;left:10px;top:10px;z-index:2;margin:0;max-width:calc(100% - 76px);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;pointer-events:none}
+.pop{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;max-height:calc(100% - 20px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 6px 8px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+@media(min-width:960px){.pop{left:auto;width:380px}}
+.pophd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 4px 10px}
+.pophd b{font-size:16px}
+.pi{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 8px}
+.pi:hover{background:var(--sf)}
+.pi .pd{grid-row:span 2;font:800 16px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--acc);padding-top:2px}
+.pi .pn{font-weight:700;line-height:1.25}
+.pop .btn{margin:4px 8px 2px;min-height:42px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 12px;border-top:1px solid var(--line);background:var(--bg);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend em{font-style:normal;color:var(--mut)}
+.xb{width:40px;height:40px;display:grid;place-items:center;border:0;background:var(--sf);border-radius:999px;padding:0;flex:none}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+.calhd h2{margin:0;font:800 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.calnav{display:flex;gap:6px}
+.calnav button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:0}
+.calnav button:disabled{opacity:.35;cursor:default}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{font-size:13px;font-weight:700;color:var(--mut);text-align:center;padding-bottom:4px}
+.cd{min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:5px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;overflow:hidden}
+.cd.pad{border:0;background:none}
+.cd.we{background:var(--sf)}
+.cd.past{opacity:.45}
+.cd .n{font-weight:700;font-size:14px;line-height:20px;min-width:20px;text-align:center}
+.cd.today .n{background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:0 5px}
+button.cd:hover{border-color:var(--ink)}
+.cd.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.cd .dots{display:flex;gap:3px;flex-wrap:wrap}
+.cd .dots i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.cd .dots i.pr-likely{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.cd .cn{display:none}
+@media(min-width:600px){.cd{min-height:86px}.cd .dots{display:none}.cd .cn{display:grid;gap:2px;width:100%}}
+.cn em{display:block;font-style:normal;font-size:12px;font-weight:600;line-height:1.3;padding:2px 5px;border-radius:5px;background:color-mix(in srgb,currentColor 13%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn em.more{background:none;color:var(--mut);padding:0 5px}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(20,24,28,.42)}
+.sheet{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;padding:0 18px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+#fdlg{padding-bottom:0}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:720px){.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,calc(100vw - 40px));max-height:88svh;border-radius:20px;animation:none}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.shd{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;background:var(--bg)}
+.kind{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--acc)}
+.art{position:relative;margin:0 -18px 14px;aspect-ratio:5/2;overflow:hidden;background:#e9f5fb}
+.art svg{display:block;width:100%;height:100%}
+.art figcaption{position:absolute;left:12px;bottom:10px;background:rgba(255,255,255,.9);color:#3b444b;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.dt{font:800 clamp(28px,6vw,36px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:2px 0 8px}
+.dwhen{margin:0 0 10px;font-size:17px}
+.rel{color:var(--mut);white-space:nowrap}
+.warn,.safe{display:flex;gap:9px;align-items:flex-start;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.warn{background:color-mix(in srgb,var(--paid) 13%,transparent)}
+.safe{background:var(--sf)}
+.ddesc{margin:10px 0 6px;font-size:17px}
+.rows{margin:8px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>.i{margin-top:2px;color:var(--mut)}
+.lab{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.note{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.mut{color:var(--mut)}
+.links h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lnk{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px;text-decoration:none;font-weight:600;font-size:15px;background:var(--bg)}
+.lnk:hover{border-color:var(--acc);color:#a8121a}
+.lnk .i{color:var(--acc)}
+.lnk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk.wide{grid-column:1/-1}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.acts .pri{grid-column:1/-1}
+.src{font-size:14px;color:var(--mut);margin:12px 0 0}
+.src .i{width:13px;height:13px;vertical-align:-1px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;padding:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.two label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.sheet input[type=date],#town{width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--bg);font-size:16px;color:var(--ink);margin-top:6px}
+.hint{margin:6px 0 0;font-size:14px;color:var(--mut);min-height:1.2em}
+.sfoot{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.sfoot .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px}
+.guide{background:var(--sf);border-top:1px solid var(--line)}
+.guide .wrap{padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(30px,4vw,56px)}
+.guide h2{font:800 clamp(32px,4vw,42px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;margin:0 0 20px}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+@media(min-width:640px){.gcols{grid-template-columns:repeat(2,minmax(0,1fr))}.gcols>:first-child{grid-row:span 2}}
+@media(min-width:1100px){.gcols{grid-template-columns:repeat(3,minmax(0,1fr))}.gcols>:first-child{grid-row:auto}}
+.gcols h3{font-size:19px;margin:0 0 12px}
+.gl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.gl .ic{width:36px;height:36px;border-radius:10px;background:var(--bg);display:grid;place-items:center;border:1px solid var(--line);color:var(--acc)}
+.gl p,.gp p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.gp{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gp li{display:grid;justify-items:start;gap:4px}
+.sl{margin:0;padding-left:20px;display:grid;gap:10px}
+.data{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);max-width:80ch}
+.data b{color:var(--ink)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+footer p{margin:0}
+footer .idx{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 16px}
+footer .idx a{color:var(--mut);font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M3 15.5V12l2.2-4.5h9.3L18 12h2.2a.8.8 0 0 1 .8.8v2.7"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6M5.5 12h12"/></symbol>
+<symbol id="i-cone" viewBox="0 0 24 24"><path d="M9.5 3h5l4.5 16H5z"/><path d="M8 9.5h8M6.6 14.5h10.8M3 21h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8.5V6h18v2.5a2.5 2.5 0 0 0 0 5V18H3v-4.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+<symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></symbol>
+<symbol id="i-track" viewBox="0 0 24 24"><path d="M7.5 6.5h9a5.5 5.5 0 0 1 0 11h-9a5.5 5.5 0 0 1 0-11z"/><path d="M12 6.5v3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevL" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevR" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6z"/><path d="M12 8v5M12 16h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M11 8v6M8 11h6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13.5" rx="3"/><circle cx="12" cy="13.2" r="3.6"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="/" id="brand" aria-label="Trams.cat"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--acc)"/><path d="M9 27c0-6.5 14-5.5 14-12.5 0-4-3.8-6-8-6" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/><path d="M9 27c0-6.5 14-5.5 14-12.5 0-4-3.8-6-8-6" fill="none" stroke="var(--acc)" stroke-width="1.3" stroke-dasharray="2.2 2.4"/></svg><span class="bt">Trams<span>.cat</span></span></a>
+ <button class="navl" type="button" id="guideBtn" data-t="nav"></button>
+ <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="ca">CA</button><button type="button" data-l="es">ES</button></div>
+</div></header>
+
+<main class="wrap app">
+ <section class="intro">
+  <h1 data-t="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <button class="next" type="button" id="next" hidden></button>
+ </section>
+
+ <section class="mapcol" aria-labelledby="mapT">
+  <h2 id="mapT" data-t="mapAria" hidden></h2>
+  <div class="mapcard" id="mapcard">
+   <div class="mapbox">
+    <svg id="map" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
+    <p class="mhint" id="mhint" data-t="mhint"></p>
+    <div class="mctl">
+     <button type="button" id="zin" data-al="zin"><svg class="i"><use href="#i-plus"/></svg></button>
+     <button type="button" id="zout" data-al="zout"><svg class="i"><use href="#i-minus"/></svg></button>
+     <button type="button" id="zfit" data-al="zfit"><svg class="i"><use href="#i-fit"/></svg></button>
+     <button type="button" id="mFull" data-al="full"><svg class="i"><use href="#i-full"/></svg></button>
+     <button type="button" id="mExit" data-al="exit" hidden><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="pop" id="pop" hidden>
+     <div class="pophd"><b id="popT"></b><button class="xb" type="button" id="popX" data-al="close"><svg class="i"><use href="#i-x"/></svg></button></div>
+     <div id="popL"></div>
+     <button class="btn" type="button" id="popZ"><svg class="i"><use href="#i-zoom"/></svg><span data-t="zoomZone"></span></button>
+    </div>
+   </div>
+   <div class="legend" id="legend"></div>
+  </div>
+ </section>
+
+ <section class="tools">
+  <div class="searchrow">
+   <label class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" data-ph="search" data-al="search" autocomplete="off" enterkeyhint="search"></label>
+   <button class="btn" type="button" id="openF"><svg class="i"><use href="#i-sliders"/></svg><span data-t="filters"></span><span class="badge" id="fCount" hidden></span></button>
+  </div>
+  <div class="chips" id="chips"></div>
+ </section>
+
+ <section class="content">
+  <div class="viewbar">
+   <div class="seg" role="tablist">
+    <button type="button" role="tab" data-v="list" aria-selected="true"><svg class="i"><use href="#i-list"/></svg><span data-t="list"></span></button>
+    <button type="button" role="tab" data-v="cal" aria-selected="false"><svg class="i"><use href="#i-cal"/></svg><span data-t="cal"></span></button>
+   </div>
+   <label class="sort" id="sortWrap"><span data-t="sort"></span><select id="sort"><option value="date" data-t="sDate"></option><option value="dist" id="sortDist" data-t="sDist"></option></select></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <div id="cal" hidden></div>
+ </section>
+</main>
+
+<section class="guide" id="guia" aria-labelledby="gH"><div class="wrap">
+ <h2 id="gH" data-t="gH"></h2>
+ <div class="gcols">
+  <div><h3 data-t="gTypes"></h3><ul class="gl" id="gTypes"></ul></div>
+  <div><h3 data-t="gPrice"></h3><ul class="gp" id="gPrices"></ul></div>
+  <div><h3 data-t="gSafe"></h3><ol class="sl" id="gSafe"></ol></div>
+ </div>
+ <p class="data"><b data-t="gData"></b><br><span id="gDataTxt"></span></p>
+</div></section>
+
+<footer><div class="wrap"><p data-t="foot1"></p><p data-t="foot2"></p><!--IDX--><p class="idx"><a href="/ca/">Totes les proves, en llista</a><a href="/es/">Todas las pruebas, en lista</a></p><!--/IDX--></div></footer>
+
+<datalist id="townlist"></datalist>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" hidden>
+ <div class="shd"><span class="kind" id="dK"></span><button class="xb" type="button" id="dX" data-al="close"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div id="dB"></div>
+</div>
+<div class="sheet" id="fdlg" role="dialog" aria-modal="true" aria-labelledby="fT" hidden>
+ <div class="shd"><h2 id="fT" class="dt" data-t="filters" style="margin:0"></h2><button class="xb" type="button" id="fX" data-al="close"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div id="fB"></div>
+ <div class="sfoot"><button class="btn" type="button" id="fReset" data-t="reset"></button><button class="btn pri" type="button" id="fShow"></button></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const okUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[·'’`.-]/g,' ').replace(/\s+/g,' ').trim();
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,String(v))}catch(e){}}};
+const BASE=/^https?:$/.test(location.protocol)?location.origin+'/':'/';
+const pageUrl=e=>`${BASE}${L}/${e.id}/`;
+const ICON=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const TYPES=['rally','rallysprint','historic','regularity','slalom','meet'],PRICES=['free','likely','paid','unknown'],PLACES=['road','urban','circuit','tbc'],PROVS=['08','17','25','43'];
+const TYPE_ICON={rally:'flag',rallysprint:'bolt',historic:'car',regularity:'watch',slalom:'cone',meet:'users'};
+const PLACE_ICON={road:'road',urban:'pin',circuit:'track',tbc:'pin'};
+const LINK_ICON={web:'globe',ig:'camera',fb:'users',x:'at',yt:'play',photos:'image',doc:'file',tickets:'ticket',form:'pen'};
+const PROV={'08':'Barcelona','17':'Girona','25':'Lleida','43':'Tarragona'};
+const PC={free:'var(--free)',likely:'var(--free)',paid:'var(--paid)',unknown:'var(--unk)'};
+const T={ca:{nav:"Com funciona",h1:"Ral·lis i motor a Catalunya",lead:"{n} proves programades, de ral·lis a trobades de clàssics. Mira quan són, on es fan i si són gratis o de pagament.",next:"Pròxima prova",search:"Cerca una prova o un poble",filters:"Filtres",weekend:"Aquest cap de setmana",d30:"Pròxims 30 dies",freeChip:"Gratis",street:"Al carrer o la carretera",near:"A prop meu",fromT:"Des de {t}",list:"Llista",cal:"Calendari",sort:"Ordena",sDate:"Per data",sDist:"Per distància",n1:"1 prova",nN:"{n} proves",none:"Cap prova amb aquests filtres.",clearAll:"Esborra els filtres",nextWk:"El pròxim cap de setmana amb proves és {r}.",seeIt:"Mostra'l",today:"Avui",tomorrow:"Demà",now:"En curs",inD:"d'aquí {n} dies",inW:"d'aquí {n} setmanes",inM:"d'aquí {n} mesos",km:"a {n} km",kmFrom:"a {n} km de {t}, en línia recta",prov:"Data provisional",provNote:"Data provisional: encara no està confirmada oficialment.",
+t_rally:"Ral·li",t_rallysprint:"Ral·lisprint",t_historic:"Ral·li d'històrics",t_regularity:"Regularitat",t_slalom:"Eslàlom",t_meet:"Trobada o fira",
+td_rally:"Velocitat en trams de carretera tancats al trànsit. Es mira des de les zones de públic.",td_rallysprint:"Un ral·li curt, d'un sol dia, amb pocs trams i diverses passades.",td_historic:"Ral·li amb cotxes clàssics de competició, de velocitat o de regularitat.",td_regularity:"Clàssics per carretera oberta al trànsit: guanya qui manté la mitjana exacta, no el més ràpid.",td_slalom:"Recorregut cronometrat entre cons en un espai tancat, com un aparcament o un circuit.",td_meet:"Exposició o ruta tranquil·la de vehicles clàssics, sense competir.",
+p_free:"Gratis",p_likely:"Probablement gratis",p_paid:"De pagament",p_unknown:"Preu sense confirmar",pd_free:"Ho confirma l'organitzador o la font.",pd_likely:"Al carrer, a la carretera o en un espai obert, i no consta cap entrada.",pd_paid:"Cal comprar entrada. Si sabem el preu, te'l diem.",pd_unknown:"No hem trobat el preu per al públic.",
+whyRoad:"Es fa per carretera: normalment es pot mirar gratis des de les zones de públic. No ho hem pogut confirmar amb l'organitzador.",whyOpen:"Es fa en un espai obert i no consta cap entrada. No ho hem pogut confirmar amb l'organitzador.",whyMeet:"Les trobades de clàssics solen ser d'accés lliure per mirar. Els preus que veuràs són per inscriure-hi un vehicle.",whyUnk:"Consulta l'organitzador abans d'anar-hi.",
+pl_road:"Per carretera",pl_urban:"Carrer o espai obert",pl_circuit:"Circuit",pl_tbc:"Lloc per confirmar",lPrice:"Entrada per al públic",lWhere:"On",lTime:"Horari",lEntry:"Per participar",lOrg:"Organitza",dir:"Com arribar-hi",ics:"Calendari (.ics)",copy:"Copia l'enllaç",copied:"Enllaç copiat",copyFail:"No s'ha pogut copiar",dlFail:"No s'ha pogut desar el fitxer",src:"Font de la informació",checked:"revisat el {d}",safety:"A la carretera, mira-ho només des de les zones de públic i fes cas dels comissaris.",close:"Tanca",
+lLinks:"Webs, xarxes i fotos",lk_web:"Web oficial",lk_ig:"Instagram",lk_fb:"Facebook",lk_x:"X (Twitter)",lk_yt:"YouTube",lk_photos:"Fotos oficials",lk_doc:"Informació",lk_tickets:"Entrades",lk_form:"Inscripció",lk_gphotos:"Fotos d'altres edicions",artCap:"Il·lustració orientativa",
+fWhen:"Quan",fFrom:"Des del",fTo:"Fins al",fType:"Tipus de prova",fPrice:"Entrada per al públic",fPlace:"On es fa",fProv:"Província",fHome:"Des d'on vens?",homePh:"Escriu el teu municipi",fRadius:"Distància màxima",any:"Qualsevol",homeOk:"Distàncies des de {t}, en línia recta.",homeBad:"Tria un municipi de Catalunya de la llista.",homeNeed:"Escriu des d'on vens per filtrar per distància.",show:"Mostra {n}",reset:"Esborra-ho tot",tkFrom:"Des del {d}",tkTo:"Fins al {d}",tkNear:"A menys de {r} km de {t}",tkHome:"Distàncies des de {t}",remove:"Treu el filtre",
+mapAria:"Mapa de Catalunya amb les proves",mhint:"Toca un punt per veure'n les proves",zin:"Apropa",zout:"Allunya",zfit:"Mostra tot Catalunya",full:"Mapa a pantalla completa",exit:"Tanca el mapa",inZone:"{n} proves en aquesta zona",zoomZone:"Amplia la zona",r_fr:"França",r_ad:"Andorra",r_sea:"Mar Mediterrània",prevM:"Mes anterior",nextM:"Mes següent",calNone:"Cap prova aquest mes amb aquests filtres.",
+gH:"Com funciona",gTypes:"Tipus de proves",gPrice:"Gratis o de pagament?",gSafe:"Si vas a veure un ral·li",s1:"Arriba d'hora: les carreteres dels trams es tanquen abans de la primera passada.",s2:"Mira-ho només des de les zones de públic marcades, mai a l'exterior d'una corba ni en un lloc més baix que la carretera.",s3:"Fes cas dels comissaris: si el públic està mal situat, el tram es pot endarrerir o anul·lar.",s4:"Aparca sense tallar camins ni accessos i endú-te les escombraries.",s5:"Confirma els horaris amb l'organitzador: poden canviar a última hora.",gData:"D'on surten les dades",dataTxt:"De la Federació Catalana d'Automobilisme, la Federació Catalana de Vehicles Històrics, els organitzadors i els circuits. Cada prova enllaça la seva font, la web i les xarxes oficials. Les imatges són il·lustracions orientatives; les fotos reals són a les xarxes de cada organitzador. Última revisió: {d}.",foot1:"Trams.cat · Projecte independent, sense relació oficial amb les federacions ni amb els organitzadors.",foot2:"Confirma sempre la informació amb l'organitzador abans d'anar-hi.",err:"No s'han pogut carregar les dades. Torna-ho a provar en una estona."},
+es:{nav:"Cómo funciona",h1:"Rallyes y motor en Catalunya",lead:"{n} pruebas programadas, de rallyes a concentraciones de clásicos. Mira cuándo son, dónde se hacen y si son gratis o de pago.",next:"Próxima prueba",search:"Busca una prueba o un pueblo",filters:"Filtros",weekend:"Este fin de semana",d30:"Próximos 30 días",freeChip:"Gratis",street:"En la calle o la carretera",near:"Cerca de mí",fromT:"Desde {t}",list:"Lista",cal:"Calendario",sort:"Ordenar",sDate:"Por fecha",sDist:"Por distancia",n1:"1 prueba",nN:"{n} pruebas",none:"No hay pruebas con estos filtros.",clearAll:"Quitar filtros",nextWk:"El próximo fin de semana con pruebas es {r}.",seeIt:"Verlo",today:"Hoy",tomorrow:"Mañana",now:"En curso",inD:"en {n} días",inW:"en {n} semanas",inM:"en {n} meses",km:"a {n} km",kmFrom:"a {n} km de {t}, en línea recta",prov:"Fecha provisional",provNote:"Fecha provisional: aún no está confirmada oficialmente.",
+t_rally:"Rally",t_rallysprint:"Rallysprint",t_historic:"Rally de históricos",t_regularity:"Regularidad",t_slalom:"Eslalon",t_meet:"Concentración o feria",
+td_rally:"Velocidad en tramos de carretera cerrados al tráfico. Se ve desde las zonas de público.",td_rallysprint:"Un rally corto, de un solo día, con pocos tramos y varias pasadas.",td_historic:"Rally con coches clásicos de competición, de velocidad o de regularidad.",td_regularity:"Clásicos por carretera abierta al tráfico: gana quien mantiene la media exacta, no el más rápido.",td_slalom:"Recorrido cronometrado entre conos en un espacio cerrado, como un aparcamiento o un circuito.",td_meet:"Exposición o ruta tranquila de vehículos clásicos, sin competir.",
+p_free:"Gratis",p_likely:"Probablemente gratis",p_paid:"De pago",p_unknown:"Precio sin confirmar",pd_free:"Lo confirma el organizador o la fuente.",pd_likely:"En la calle, en carretera o en un espacio abierto, y no consta ninguna entrada.",pd_paid:"Hay que comprar entrada. Si sabemos el precio, te lo decimos.",pd_unknown:"No hemos encontrado el precio para el público.",
+whyRoad:"Se hace por carretera: normalmente se puede ver gratis desde las zonas de público. No lo hemos podido confirmar con el organizador.",whyOpen:"Se hace en un espacio abierto y no consta ninguna entrada. No lo hemos podido confirmar con el organizador.",whyMeet:"Las concentraciones de clásicos suelen ser de acceso libre para mirar. Los precios que verás son para inscribir un vehículo.",whyUnk:"Consulta al organizador antes de ir.",
+pl_road:"Por carretera",pl_urban:"Calle o espacio abierto",pl_circuit:"Circuito",pl_tbc:"Lugar por confirmar",lPrice:"Entrada para el público",lWhere:"Dónde",lTime:"Horario",lEntry:"Para participar",lOrg:"Organiza",dir:"Cómo llegar",ics:"Calendario (.ics)",copy:"Copiar enlace",copied:"Enlace copiado",copyFail:"No se ha podido copiar",dlFail:"No se ha podido guardar el archivo",src:"Fuente de la información",checked:"revisado el {d}",safety:"En la carretera, míralo solo desde las zonas de público y haz caso a los comisarios.",close:"Cerrar",
+lLinks:"Webs, redes y fotos",lk_web:"Web oficial",lk_ig:"Instagram",lk_fb:"Facebook",lk_x:"X (Twitter)",lk_yt:"YouTube",lk_photos:"Fotos oficiales",lk_doc:"Información",lk_tickets:"Entradas",lk_form:"Inscripción",lk_gphotos:"Fotos de otras ediciones",artCap:"Ilustración orientativa",
+fWhen:"Cuándo",fFrom:"Desde el",fTo:"Hasta el",fType:"Tipo de prueba",fPrice:"Entrada para el público",fPlace:"Dónde se hace",fProv:"Provincia",fHome:"¿Desde dónde vienes?",homePh:"Escribe tu municipio",fRadius:"Distancia máxima",any:"Cualquiera",homeOk:"Distancias desde {t}, en línea recta.",homeBad:"Elige un municipio de Catalunya de la lista.",homeNeed:"Escribe desde dónde vienes para filtrar por distancia.",show:"Mostrar {n}",reset:"Borrar todo",tkFrom:"Desde el {d}",tkTo:"Hasta el {d}",tkNear:"A menos de {r} km de {t}",tkHome:"Distancias desde {t}",remove:"Quitar el filtro",
+mapAria:"Mapa de Catalunya con las pruebas",mhint:"Toca un punto para ver sus pruebas",zin:"Acercar",zout:"Alejar",zfit:"Ver toda Catalunya",full:"Mapa a pantalla completa",exit:"Cerrar el mapa",inZone:"{n} pruebas en esta zona",zoomZone:"Ampliar la zona",r_fr:"Francia",r_ad:"Andorra",r_sea:"Mar Mediterráneo",prevM:"Mes anterior",nextM:"Mes siguiente",calNone:"No hay pruebas este mes con estos filtros.",
+gH:"Cómo funciona",gTypes:"Tipos de pruebas",gPrice:"¿Gratis o de pago?",gSafe:"Si vas a ver un rally",s1:"Llega con tiempo: las carreteras de los tramos se cierran antes de la primera pasada.",s2:"Míralo solo desde las zonas de público señalizadas, nunca en el exterior de una curva ni en un lugar más bajo que la carretera.",s3:"Haz caso a los comisarios: si el público está mal situado, el tramo se puede retrasar o anular.",s4:"Aparca sin cortar caminos ni accesos y llévate la basura.",s5:"Confirma los horarios con el organizador: pueden cambiar a última hora.",gData:"De dónde salen los datos",dataTxt:"De la Federació Catalana d'Automobilisme, la Federació Catalana de Vehicles Històrics, los organizadores y los circuitos. Cada prueba enlaza su fuente, la web y las redes oficiales. Las imágenes son ilustraciones orientativas; las fotos reales están en las redes de cada organizador. Última revisión: {d}.",foot1:"Trams.cat · Proyecto independiente, sin relación oficial con las federaciones ni con los organizadores.",foot2:"Confirma siempre la información con el organizador antes de ir.",err:"No se han podido cargar los datos. Vuelve a probar en un rato."}};
+const MON={ca:['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'],es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']};
+const MS={ca:['gen.','febr.','març','abr.','maig','juny','jul.','ag.','set.','oct.','nov.','des.'],es:['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.']};
+const WD={ca:['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'],es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado']};
+const WS={ca:['dg.','dl.','dt.','dc.','dj.','dv.','ds.'],es:['dom.','lun.','mar.','mié.','jue.','vie.','sáb.']};
+const WK={ca:['dl','dt','dc','dj','dv','ds','dg'],es:['L','M','X','J','V','S','D']};
+
+const QL=(()=>{try{return new URLSearchParams(location.search).get('lang')}catch(e){return null}})();
+let L=(QL==='ca'||QL==='es')?QL:(store.get('lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'ca'));if(!T[L])L='ca';
+const t=(k,v)=>{let s=T[L][k]!=null?T[L][k]:(T.ca[k]!=null?T.ca[k]:k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const TODAY=ds(new Date());
+const daysTo=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const deM=m=>L==='ca'?(/^[aeiou]/.test(MON.ca[m])?"d'":'de ')+MON.ca[m]:'de '+MON.es[m];
+const fDay=s=>{const d=pd(s);return `${WD[L][d.getDay()]} ${d.getDate()} ${deM(d.getMonth())} de ${d.getFullYear()}`};
+const fShort=s=>{const d=pd(s);return `${d.getDate()} ${MS[L][d.getMonth()]}`};
+const v1=n=>n===1||n===11;
+function fRange(e){if(e.start===e.end)return fDay(e.start);const a=pd(e.start),b=pd(e.end),sm=a.getMonth()===b.getMonth();
+ if(L==='ca'){const de=v1(a.getDate())?"de l'":'del ',al=v1(b.getDate())?"a l'":'al ';return sm?`${de}${a.getDate()} ${al}${b.getDate()} ${deM(b.getMonth())} de ${b.getFullYear()}`:`${de}${a.getDate()} ${deM(a.getMonth())} ${al}${b.getDate()} ${deM(b.getMonth())} de ${b.getFullYear()}`}
+ return sm?`del ${a.getDate()} al ${b.getDate()} de ${MON.es[b.getMonth()]} de ${b.getFullYear()}`:`del ${a.getDate()} de ${MON.es[a.getMonth()]} al ${b.getDate()} de ${MON.es[b.getMonth()]} de ${b.getFullYear()}`}
+function shortRange(e){const a=pd(e.start),b=pd(e.end);if(e.start===e.end)return `${WS[L][a.getDay()]} ${a.getDate()} ${MS[L][a.getMonth()]}`;return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MS[L][b.getMonth()]}`:`${a.getDate()} ${MS[L][a.getMonth()]}–${b.getDate()} ${MS[L][b.getMonth()]}`}
+function rel(e){if(e.start<=TODAY&&e.end>=TODAY)return e.start===e.end?t('today'):t('now');const n=daysTo(TODAY,e.start);if(n===1)return t('tomorrow');if(n<14)return t('inD',{n});if(n<60)return t('inW',{n:Math.round(n/7)});return t('inM',{n:Math.round(n/30.4)})}
+const countText=n=>n===1?t('n1'):t('nN',{n});
+const byDate=(a,b)=>a.start.localeCompare(b.start)||a.name[L].localeCompare(b.name[L]);
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((d-b)*r/2)**2+Math.cos(b*r)*Math.cos(d*r)*Math.sin((c-a)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+
+/* ---- illustrations: one original scene per kind of event, varied by event ---- */
+const CARC=['#d7191c','#1f5fbf','#f2b705','#0b7a43','#f6f6f3','#ff7a1a','#1d2329','#7fc4e8'];
+let ARTN=0;
+function rng(seed){let s=7;for(const c of seed)s=(s*131+c.charCodeAt(0))%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+function car(x,y,sc,rot,col,num,kind){const light=col==='#f6f6f3'||col==='#f2b705'||col==='#7fc4e8',st=col==='#f6f6f3'?' stroke="#9aa3a9" stroke-width="1.5"':'';
+ const wheel=cx=>`<circle cx="${cx}" cy="50" r="13" fill="#1b1f23"/><circle cx="${cx}" cy="50" r="6" fill="#c9cfd4"/><circle cx="${cx}" cy="50" r="2" fill="#7d868d"/>`;
+ const body=kind==='classic'?`<path d="M8 47C8 36 12 31 24 29L48 27C56 14 66 8 82 8H102C118 8 128 16 136 26L158 29C168 31 172 36 172 43V47C172 49 170 50 168 50H152A16 16 0 0 0 120 50H58A16 16 0 0 0 26 50H12C9 50 8 49 8 47Z" fill="${col}"${st}/><path d="M56 27C62 17 70 12 83 12H101C113 12 121 18 127 27Z" fill="#2b3a47"/><path d="M92 12V27" stroke="${col}" stroke-width="4"/><path d="M162 44H175M2 44H12" stroke="#cfd5da" stroke-width="3" stroke-linecap="round"/><circle cx="166" cy="35" r="4" fill="#fff6c4" stroke="#cfd5da" stroke-width="1.5"/>`
+  :`<path d="M6 46C6 34 10 30 20 28L46 25L64 8C67 5 70 4 75 4H114C119 4 122 6 125 9L140 24L160 28C168 30 172 35 172 42V46C172 49 170 50 167 50H152A17 17 0 0 0 118 50H60A17 17 0 0 0 26 50H10C7 50 6 48 6 46Z" fill="${col}"${st}/><path d="M70 9H113C116 9 118 10 120 12L132 24H62Z" fill="#2b3a47"/><path d="M96 9V24" stroke="${col}" stroke-width="4"/><path d="M38 23H54L56 17H38Z" fill="#20262b"/><path d="M8 38H170V42H8Z" fill="${light?'#d7191c':'#fff'}" opacity=".9"/><path d="M164 32L171 33V37L164 36Z" fill="#fff6c4"/>`;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><ellipse cx="90" cy="63" rx="86" ry="6" fill="#000" opacity=".16"/>${body}<circle cx="96" cy="37" r="9" fill="#fff" stroke="#20262b" stroke-width="1.2"/><text x="96" y="41" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="11" fill="#20262b">${num}</text>${wheel(kind==='classic'?42:43)}${wheel(kind==='classic'?136:135)}</g>`}
+const cone=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-9 0L-3 -26H3L9 0Z" fill="#ff7a1a"/><path d="M-6.2 -11H6.2L5 -16H-5Z" fill="#fff"/><rect x="-12" y="-2" width="24" height="4" rx="1" fill="#e8620c"/></g>`;
+const kerb=()=>Array.from({length:16},(_,i)=>`<path d="M${i*40} 228H${i*40+40}V240H${i*40}Z" fill="${i%2?'#fff':'#d7191c'}"/>`).join('');
+function art(e){const r=rng(e.id),G='ag'+(++ARTN),warm=r()<.3,circuit=e.place==='circuit';
+ const sky=warm?['#f2ad7a','#fde8d2']:['#86c3e8','#e9f5fb'],h1=warm?'#e0bea0':'#b9d3e4',h2=warm?'#b9b781':'#a3c990',h3=warm?'#97aa69':'#85b56f';
+ const col=CARC[Math.floor(r()*CARC.length)],num=1+Math.floor(r()*98),sx=380+Math.floor(r()*170);
+ let s=`<defs><linearGradient id="${G}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="600" height="240" fill="url(#${G})"/><circle cx="${sx}" cy="54" r="22" fill="${warm?'#ffd796':'#fff6d8'}"/>`;
+ const far=`<path d="M0 150Q70 92 140 126T280 104T420 92T600 112V240H0Z" fill="${h1}"/>`;
+ const grand=`<rect x="300" y="96" width="300" height="70" fill="#c9cfd4"/><path d="M300 96L600 78V96Z" fill="#aeb6bd"/>`+[0,1,2,3,4].map(i=>`<path d="M300 ${108+i*12}H600" stroke="#b3bbc2" stroke-width="2"/>`).join('')+Array.from({length:60},(_,i)=>`<circle cx="${306+((i*37)%290)}" cy="${104+((i*7)%5)*12}" r="2.6" fill="${['#d7191c','#1f5fbf','#f2b705','#ffffff','#0b7a43'][i%5]}"/>`).join('');
+ const T2=e.type;
+ if(T2==='slalom'){
+  s+=far+(circuit?grand:`<rect x="330" y="104" width="220" height="62" fill="#d9d4cb"/><path d="M322 104H558L540 90H340Z" fill="#b9472f"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${345+i*34}" y="118" width="18" height="16" fill="#8fb3cc"/>`).join(''))+
+  `<path d="M0 166H600V240H0Z" fill="#c8ccd0"/><path d="M0 166H600" stroke="#b3b9be" stroke-width="2"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M${20+i*80} 236L${40+i*80} 176" stroke="#fff" stroke-width="3" opacity=".7"/>`).join('')+
+  `<path d="M60 222C150 200 200 178 290 196S430 214 540 182" fill="none" stroke="#3d4349" stroke-width="3" opacity=".35"/>`+cone(190,186)+cone(400,188)+car(210,138,.9,-6,col,num,'modern')+cone(100,214)+cone(300,216)+cone(500,214)+(circuit?kerb():'');
+ }else if(T2==='regularity'){
+  const houses=Array.from({length:6},(_,i)=>{const x=330+i*34,h=22+Math.floor(r()*14),y=150-h;return `<rect x="${x}" y="${y}" width="28" height="${h}" fill="${['#efe3cf','#e6d2b5','#f3ead9'][i%3]}"/><path d="M${x-3} ${y}L${x+14} ${y-12}L${x+31} ${y}Z" fill="#b9472f"/><rect x="${x+10}" y="${y+8}" width="8" height="8" fill="#8fb3cc"/>`}).join('');
+  s+=far+`<path d="M0 168Q120 138 260 156T600 150V240H0Z" fill="${h2}"/>${houses}<path d="M0 198Q160 180 320 192T600 188V240H0Z" fill="${h3}"/>`+
+  `<path d="M-20 236C160 204 340 214 640 180" fill="none" stroke="#5c636a" stroke-width="40"/><path d="M-20 236C160 204 340 214 640 180" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="16 14"/>`+
+  `<path d="M520 150V198" stroke="#7d868d" stroke-width="3"/><circle cx="520" cy="140" r="14" fill="#fff" stroke="#d7191c" stroke-width="4"/><text x="520" y="145" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="13" fill="#20262b">50</text>`+car(210,148,1,-4,col,num,'classic');
+ }else if(T2==='meet'){
+  const bg=circuit?grand+`<rect x="0" y="118" width="300" height="52" fill="#dfe3e6"/>`+[0,1,2,3,4].map(i=>`<rect x="${14+i*58}" y="128" width="46" height="42" fill="#9aa5ad"/>`).join('')
+   :Array.from({length:7},(_,i)=>{const x=i*88-10,h=70+Math.floor(r()*36),y=170-h,c=['#f1dcc0','#e8c39e','#f4e7d3','#dcb38a'][i%4];return `<rect x="${x}" y="${y}" width="86" height="${h}" fill="${c}"/><path d="M${x} ${y}h86" stroke="#c99f78" stroke-width="3"/>`+[0,1,2].map(j=>`<rect x="${x+12+j*24}" y="${y+14}" width="12" height="18" rx="6" fill="#8fb3cc"/>`).join('')+`<path d="M${x+28} 170v-24a15 15 0 0 1 30 0v24" fill="#7a5a3e"/>`}).join('');
+  const flags=Array.from({length:16},(_,i)=>{const x=i*40+10,tt=x/600,y=46+92*tt*(1-tt);return `<path d="M${x-8} ${y.toFixed(1)}L${x+8} ${y.toFixed(1)}L${x} ${(y+14).toFixed(1)}Z" fill="${['#d7191c','#f2b705','#1f5fbf','#0b7a43'][i%4]}"/>`}).join('');
+  const ci=CARC.indexOf(col);
+  s+=bg+`<path d="M0 46Q300 92 600 46" fill="none" stroke="#6b5a4b" stroke-width="1.5"/>`+flags+`<path d="M0 170H600V240H0Z" fill="${circuit?'#c8ccd0':'#e2d6c3'}"/>`+(circuit?'':Array.from({length:13},(_,i)=>`<path d="M${i*52} 170L${i*52-40} 240" stroke="#d3c5ae" stroke-width="2"/>`).join(''))+
+  car(14,150,.78,0,CARC[(ci+3)%CARC.length],1+Math.floor(r()*98),'classic')+car(214,158,.82,0,col,num,'classic')+car(414,150,.78,0,CARC[(ci+5)%CARC.length],1+Math.floor(r()*98),'classic');
+ }else{
+  const pines=Array.from({length:13},(_,i)=>{const x=20+i*46+Math.floor(r()*14),y=150+Math.floor(r()*10);return `<path d="M${x} ${y-40}L${x+13} ${y-6}H${x-13}Z" fill="#3f7d52"/><path d="M${x} ${y-26}L${x+15} ${y+4}H${x-15}Z" fill="#326b45"/>`}).join('');
+  s+=far+(circuit?grand:`<path d="M0 172Q100 132 210 152T420 142T600 140V240H0Z" fill="${h2}"/>${pines}`)+`<path d="M0 200Q160 178 320 192T600 186V240H0Z" fill="${h3}"/>`+
+  `<path d="M-20 238C140 202 320 216 640 174" fill="none" stroke="#e7dfcf" stroke-width="54"/><path d="M-20 238C140 202 320 216 640 174" fill="none" stroke="#5c636a" stroke-width="44"/><path d="M-20 238C140 202 320 216 640 174" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="16 14"/>`;
+  if(!circuit)s+=Array.from({length:7},(_,i)=>{const x=440+i*20,y=176-i*1.6,c=['#d7191c','#1f5fbf','#f2b705','#2b3138','#0b7a43'][i%5];return `<circle cx="${x}" cy="${(y-16).toFixed(1)}" r="4.2" fill="#e8b48f"/><rect x="${x-5}" y="${(y-12).toFixed(1)}" width="10" height="13" rx="4" fill="${c}"/>`}).join('')+`<path d="M424 182L580 170" stroke="#d7191c" stroke-width="2.4" stroke-dasharray="7 6"/><path d="M424 182L580 170" stroke="#fff" stroke-width="2.4" stroke-dasharray="7 6" stroke-dashoffset="7"/>`;
+  if(T2==='rallysprint')s+=`<path d="M532 112V196" stroke="#4a5158" stroke-width="3"/><path d="M533 112h34l-6 10 6 10h-34z" fill="#fff" stroke="#20262b" stroke-width="1"/><path d="M533 112h8.5v6.7h-8.5zM550 112h8.5v6.7H550zM541.5 118.7h8.5v6.6h-8.5zM558.5 118.7H567v6.6h-8.5zM533 125.3h8.5v6.7h-8.5zM550 125.3h8.5v6.7H550z" fill="#20262b"/>`;
+  if(T2!=='historic')s+=[[150,196,16],[128,202,12],[110,190,10],[172,204,10]].map(([x,y,rr])=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="#efe6d4" opacity=".75"/>`).join('');
+  s+=car(200,146,1,-5,col,num,T2==='historic'?'classic':'modern')+(circuit?kerb():'');
+ }
+ return `<svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${s}</svg>`}
+
+const S={q:'',from:'',to:'',quick:'',types:new Set(),prices:new Set(),places:new Set(),provs:new Set(),home:null,radius:999,sort:'date',view:'list',month:'',day:'',sel:null,popTowns:[]};
+let E=[],M=null,VIS=[],CL=[],CHECKED='',DL=null,CUR=null,OPEN=null,LAST=null,V={cx:0,cy:0,w:0},U=1,TT=null;
+const isFree=()=>S.prices.size===2&&S.prices.has('free')&&S.prices.has('likely');
+const isStreet=()=>S.places.size===2&&S.places.has('road')&&S.places.has('urban');
+const xy=(lon,lat)=>[(lon-M.lon0)*M.k*M.s,(M.lat1-lat)*M.s];
+
+function wkRange(){const w=pd(TODAY).getDay();if(w===0)return[TODAY,TODAY];if(w===6)return[TODAY,addD(TODAY,1)];if(w===5)return[TODAY,addD(TODAY,2)];return[addD(TODAY,5-w),addD(TODAY,7-w)]}
+function range(){let a=TODAY,b='9999-12-31';if(S.quick==='wk')[a,b]=wkRange();else if(S.quick==='30')b=addD(TODAY,30);if(S.from&&S.from>a)a=S.from;if(S.to&&S.to<b)b=S.to;return[a,b]}
+function match(e,noTime){if(e.end<TODAY)return false;if(!noTime){const[a,b]=range();if(e.end<a||e.start>b)return false}
+ if(S.types.size&&!S.types.has(e.type))return false;if(S.prices.size&&!S.prices.has(e.price))return false;if(S.places.size&&!S.places.has(e.place))return false;if(S.provs.size&&!S.provs.has(e.prov))return false;
+ if(S.home&&S.radius<999&&e.km>S.radius)return false;if(S.q&&!e._s.includes(norm(S.q)))return false;return true}
+function nextWk(){const end=wkRange()[1];const up=E.filter(e=>e.end>end&&match(e,true)).sort(byDate);
+ for(const e of up){let d=e.start>end?e.start:addD(end,1);while(d<=e.end){const w=pd(d).getDay();if(w===5||w===6||w===0){const f=w===5?d:addD(d,w===6?-1:-2);return[f,addD(f,2)]}d=addD(d,1)}}return null}
+function why(e){if(e.priceWhy)return e.priceWhy[L];if(e.price==='likely')return e.type==='meet'?t('whyMeet'):e.place==='road'?t('whyRoad'):t('whyOpen');if(e.price==='unknown')return t('whyUnk');if(e.price==='free')return t('pd_free');return ''}
+
+function tileHTML(e,cls){const a=pd(e.start),b=pd(e.end),multi=e.start!==e.end;const wd=multi?`${WS[L][a.getDay()]}–${WS[L][b.getDay()]}`:WS[L][a.getDay()];const d=multi?`${a.getDate()}–${b.getDate()}`:String(a.getDate());const m=a.getMonth()===b.getMonth()?MS[L][a.getMonth()]:`${MS[L][a.getMonth()]}–${MS[L][b.getMonth()]}`;
+ return `<span class="tile ${cls||''}" aria-hidden="true"><span class="wd">${esc(wd)}</span><span class="d${multi?' r':''}">${esc(d)}</span><span class="m">${esc(m)}</span></span>`}
+const priceTag=e=>`<span class="tag pr-${e.price}"><span class="dot"></span>${esc(t('p_'+e.price))}${e.price==='paid'&&e.priceNote?' · '+esc(e.priceNote[L]):''}</span>`;
+const placeTag=e=>`<span class="tag">${ICON(PLACE_ICON[e.place])}${esc(t('pl_'+e.place))}</span>`;
+const typeTag=e=>`<span class="tag">${ICON(TYPE_ICON[e.type])}${esc(t('t_'+e.type))}</span>`;
+const whereTxt=e=>`${e.venue?e.venue+', ':''}${e.town}${e.km!=null?' · '+t('km',{n:Math.round(e.km)}):''}`;
+function card(e){return `<button class="card" type="button" data-id="${esc(e.id)}">${tileHTML(e)}<span><span class="ttl">${esc(e.name[L])}</span><span class="where">${ICON('pin')}<span>${esc(whereTxt(e))}</span></span><span class="tags">${priceTag(e)}${placeTag(e)}${typeTag(e)}${e.status==='provisional'?`<span class="tag st-prov">${esc(t('prov'))}</span>`:''}</span><span class="when">${esc(rel(e))}${e.time?' · '+esc(e.time[L]):''}</span></span><span class="thumb">${art(e)}</span></button>`}
+
+function renderNext(){const e=E.filter(x=>x.end>=TODAY).sort(byDate)[0];const b=$('#next');if(!e){b.hidden=true;return}b.hidden=false;b.dataset.id=e.id;
+ b.innerHTML=`${tileHTML(e,'s')}<span class="nx"><span class="k">${esc(t('next'))} · ${esc(rel(e))}</span><span class="n">${esc(e.name[L])}</span><span class="w">${esc(e.town)} · ${esc(t('p_'+e.price))}</span></span>${ICON('chevR')}`}
+function renderChips(){const near=S.home?t('fromT',{t:S.home[0]}):t('near');
+ $('#chips').innerHTML=[['wk',t('weekend'),'cal',S.quick==='wk'],['30',t('d30'),'clock',S.quick==='30'],['free',t('freeChip'),'ticket',isFree()],['street',t('street'),'road',isStreet()],['near',near,'locate',!!S.home]].map(([k,l,ic,on])=>`<button type="button" class="chip" data-q="${k}" aria-pressed="${on}">${ICON(ic)}${esc(l)}</button>`).join('')}
+function tokens(){const out=[],tk=(k,l)=>out.push(`<button type="button" class="tok" data-k="${esc(k)}" aria-label="${esc(t('remove'))}: ${esc(l)}">${esc(l)}${ICON('x')}</button>`);
+ if(S.q)tk('q','“'+S.q+'”');if(S.quick)tk('quick',S.quick==='wk'?t('weekend'):t('d30'));if(S.from)tk('from',t('tkFrom',{d:fShort(S.from)}));if(S.to)tk('to',t('tkTo',{d:fShort(S.to)}));
+ S.types.forEach(v=>tk('types:'+v,t('t_'+v)));if(isFree())tk('prices',t('freeChip'));else S.prices.forEach(v=>tk('prices:'+v,t('p_'+v)));
+ if(isStreet())tk('places',t('street'));else S.places.forEach(v=>tk('places:'+v,t('pl_'+v)));S.provs.forEach(v=>tk('provs:'+v,PROV[v]));
+ if(S.home)tk('home',S.radius<999?t('tkNear',{r:S.radius,t:S.home[0]}):t('tkHome',{t:S.home[0]}));return out.join('')}
+const activeCount=()=>(S.from||S.to?1:0)+(S.types.size?1:0)+(S.prices.size?1:0)+(S.places.size?1:0)+(S.provs.size?1:0)+(S.home&&S.radius<999?1:0);
+
+function emptyHTML(){let h=`<div class="empty"><p>${esc(t('none'))}</p>`;if(S.quick==='wk'){const r=nextWk();if(r)h+=`<p>${esc(t('nextWk',{r:fRange({start:r[0],end:r[1]})}))}</p><button class="btn pri" type="button" data-act="range" data-a="${r[0]}" data-b="${r[1]}">${esc(t('seeIt'))}</button>`}
+ return h+`<button class="btn" type="button" data-act="clear">${esc(t('clearAll'))}</button></div>`}
+function renderList(list){const el=$('#list');ARTN=0;if(!list.length){el.innerHTML=emptyHTML();return}
+ if(S.sort==='dist'&&S.home){el.innerHTML=[...list].sort((a,b)=>a.km-b.km||byDate(a,b)).map(card).join('');return}
+ const g={};[...list].sort(byDate).forEach(e=>{const k=(e.start<TODAY?TODAY:e.start).slice(0,7);(g[k]=g[k]||[]).push(e)});
+ el.innerHTML=Object.keys(g).map(k=>{const[y,m]=k.split('-').map(Number);return `<div class="month"><h2>${esc(cap(MON[L][m-1])+' '+y)}</h2><span>${esc(countText(g[k].length))}</span></div>`+g[k].map(card).join('')}).join('')}
+function renderCal(list){const cur=TODAY.slice(0,7),last=E.reduce((m,e)=>e.end>m?e.end:m,TODAY).slice(0,7);ARTN=1000;
+ if(!S.month||S.month<cur||S.month>last){const f=[...list].sort(byDate)[0];S.month=f?(f.start<TODAY?cur:f.start.slice(0,7)):cur}
+ const[y,m]=S.month.split('-').map(Number),off=(new Date(y,m-1,1).getDay()+6)%7,dim=new Date(y,m,0).getDate();
+ const prev=ds(new Date(y,m-2,1)).slice(0,7),next=ds(new Date(y,m,1)).slice(0,7);
+ if(S.day&&S.day.slice(0,7)!==S.month)S.day='';
+ let g='';for(let i=0;i<off;i++)g+='<span class="cd pad"></span>';
+ for(let d=1;d<=dim;d++){const s=ds(new Date(y,m-1,d)),evs=list.filter(e=>e.start<=s&&e.end>=s).sort(byDate),w=(off+d-1)%7;
+  const cls=`cd${w>4?' we':''}${s===TODAY?' today':''}${s<TODAY?' past':''}${s===S.day?' sel':''}`;
+  if(!evs.length){g+=`<span class="${cls}"><span class="n">${d}</span></span>`;continue}
+  g+=`<button type="button" class="${cls}" data-d="${s}" aria-pressed="${s===S.day}" aria-label="${esc(cap(fDay(s))+': '+countText(evs.length))}"><span class="n">${d}</span><span class="dots">${evs.slice(0,4).map(e=>`<i class="pr-${e.price}"></i>`).join('')}</span><span class="cn">${evs.slice(0,2).map(e=>`<em class="pr-${e.price}">${esc(e.name[L])}</em>`).join('')}${evs.length>2?`<em class="more">+${evs.length-2}</em>`:''}</span></button>`}
+ const inMonth=list.filter(e=>e.start.slice(0,7)<=S.month&&e.end.slice(0,7)>=S.month).sort(byDate);
+ const sub=S.day?list.filter(e=>e.start<=S.day&&e.end>=S.day).sort(byDate):inMonth;
+ const subT=S.day?cap(fDay(S.day)):(L==='ca'?'Proves '+deM(m-1):'Pruebas de '+MON.es[m-1]);
+ $('#cal').innerHTML=`<div class="calhd"><h2>${esc(cap(MON[L][m-1])+' '+y)}</h2><div class="calnav"><button type="button" data-m="${prev}" ${S.month<=cur?'disabled':''} aria-label="${esc(t('prevM'))}">${ICON('chevL')}</button><button type="button" data-m="${next}" ${S.month>=last?'disabled':''} aria-label="${esc(t('nextM'))}">${ICON('chevR')}</button></div></div><div class="wk">${WK[L].map(x=>`<span>${x}</span>`).join('')}</div><div class="grid">${g}</div><div class="month"><h2>${esc(subT)}</h2><span>${esc(countText(sub.length))}</span></div>${sub.length?sub.map(card).join(''):`<p class="empty">${esc(t('calNone'))}</p>`}`}
+
+function render(){for(const e of E)e.km=S.home?hav(S.home[1],S.home[2],e.lon,e.lat):null;
+ VIS=E.filter(e=>match(e));renderChips();
+ $('#count').innerHTML=`<b>${esc(countText(VIS.length))}</b>${tokens()}`;
+ const fc=activeCount();$('#fCount').hidden=!fc;$('#fCount').textContent=fc;
+ if(!S.home&&S.sort==='dist')S.sort='date';$('#sortDist').disabled=!S.home;$('#sort').value=S.sort;$('#sortWrap').hidden=S.view!=='list';
+ if(S.view==='cal'){$('#list').hidden=true;$('#cal').hidden=false;$('#list').innerHTML='';renderCal(VIS)}else{$('#cal').hidden=true;$('#list').hidden=false;$('#cal').innerHTML='';renderList(VIS)}
+ if(S.sel&&!VIS.some(e=>S.sel.includes(e.id))){$('#pop').hidden=true;S.sel=null}
+ drawPins();if(OPEN&&OPEN.id==='fdlg')syncFilters()}
+
+/* ---- map ---- */
+function buildMap(){const s=$('#map');
+ s.innerHTML=`<rect class="out" x="-4000" y="-4000" width="9000" height="9000"/><path class="sea" d="${M.sea}"/><path class="land" d="${M.land}"/><path class="mesh" d="${M.munis}"/><path class="provb" d="${M.provb}"/><g id="rl"></g><g id="cl"></g><g id="pins"></g>`;
+ $('#rl').innerHTML=M.regions.map(([k,lon,lat])=>{const[x,y]=xy(lon,lat);return `<g class="rlab" data-x="${x}" data-y="${y}"><text data-r="${esc(k)}"></text></g>`}).join('');
+ $('#cl').innerHTML=M.cities.map(([n,lon,lat,tier])=>{const[x,y]=xy(lon,lat);return `<g class="clab t${tier}" data-x="${x}" data-y="${y}"><circle r="2.6"/><text x="6" y="-5">${esc(n)}</text></g>`}).join('')}
+function box(){const r=$('#map').getBoundingClientRect();return[Math.max(1,r.width),Math.max(1,r.height)]}
+function fitW(){const[cw,ch]=box();return Math.max(M.w+48,(M.h+48)*cw/ch)}
+function fit(){V={cx:M.w/2,cy:M.h/2,w:fitW()};apply()}
+function apply(){if(!M)return;const[cw,ch]=box(),fw=fitW();V.w=Math.min(fw,Math.max(fw/16,V.w||fw));U=V.w/cw;const h=V.w*ch/cw;
+ const cl=(c,lo,hi)=>lo>hi?(lo+hi)/2:Math.min(hi,Math.max(lo,c));V.cx=cl(V.cx,-24+V.w/2,M.w+24-V.w/2);V.cy=cl(V.cy,-24+h/2,M.h+24-h/2);
+ $('#map').setAttribute('viewBox',`${(V.cx-V.w/2).toFixed(2)} ${(V.cy-h/2).toFixed(2)} ${V.w.toFixed(2)} ${h.toFixed(2)}`);
+ document.querySelectorAll('#cl g,#rl g').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${U})`));
+ $('#cl').classList.toggle('zin',fw/V.w>1.6);drawPins()}
+function zoomAt(f,cx,cy){const r=$('#map').getBoundingClientRect(),[cw,ch]=box(),h=V.w*ch/cw;const ux=V.cx-V.w/2+(cx-r.left)*U,uy=V.cy-h/2+(cy-r.top)*U,fw=fitW();const nw=Math.min(fw,Math.max(fw/16,V.w*f)),k=nw/V.w;V.cx=ux-(ux-V.cx)*k;V.cy=uy-(uy-V.cy)*k;V.w=nw;apply()}
+function zoomBy(f){const r=$('#map').getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)}
+function drawPins(){if(!M)return;const g=new Map();for(const e of VIS){const k=e.x.toFixed(1)+','+e.y.toFixed(1);if(!g.has(k))g.set(k,{x:e.x,y:e.y,evs:[],towns:new Set()});const o=g.get(k);o.evs.push(e);o.towns.add(e.town)}
+ CL=[];for(const o of [...g.values()].sort((a,b)=>b.evs.length-a.evs.length)){const c=CL.find(c=>Math.hypot(c.x-o.x,c.y-o.y)/U<26);if(c){c.evs.push(...o.evs);o.towns.forEach(x=>c.towns.add(x))}else CL.push({x:o.x,y:o.y,evs:[...o.evs],towns:new Set(o.towns)})}
+ $('#pins').innerHTML=CL.map((c,i)=>{const n=c.evs.length,sel=S.sel&&c.evs.some(e=>S.sel.includes(e.id));let inner;
+  if(n===1){const e=c.evs[0];inner=e.price==='likely'?`<circle class="halo" r="18"/><circle class="b" r="10" style="fill:var(--bg);stroke:var(--free);stroke-width:4"/><circle r="3.6" style="fill:var(--free)"/>`:`<circle class="halo" r="18"/><circle class="b" r="10" style="fill:${PC[e.price]}"/>`}
+  else{const R=13,C=2*Math.PI*R,cnt={};c.evs.forEach(e=>cnt[e.price]=(cnt[e.price]||0)+1);let off=0,segs='';for(const p of PRICES){if(!cnt[p])continue;const len=C*cnt[p]/n;segs+=`<circle r="${R}" fill="none" stroke="${PC[p]}" stroke-width="5" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90)"${p==='likely'?' opacity=".55"':''}/>`;off+=len}
+   inner=`<circle class="halo" r="21"/><circle r="16" style="fill:var(--bg)"/>${segs}<circle r="10" style="fill:var(--ink)"/><text dy=".36em">${n}</text>`}
+  return `<g class="pin${sel?' sel':''}" data-c="${i}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) scale(${U})" tabindex="0" role="button" aria-label="${esc([...c.towns].join(', ')+': '+countText(n))}"><circle class="hit" r="22"/>${inner}</g>`}).join('');
+ document.querySelectorAll('#cl g').forEach(l=>{const x=+l.dataset.x,y=+l.dataset.y;l.classList.toggle('hid',CL.some(c=>Math.hypot(c.x-x,c.y-y)/U<22))})}
+const popItem=e=>`<button class="pi" type="button" data-id="${esc(e.id)}"><span class="pd">${esc(shortRange(e))}</span><span class="pn">${esc(e.name[L])}</span><span>${priceTag(e)}</span></button>`;
+function openPop(ids,towns){S.sel=ids;S.popTowns=towns;fillPop();$('#pop').hidden=false;$('#mhint').hidden=true;drawPins()}
+function fillPop(){const evs=E.filter(e=>S.sel.includes(e.id)).sort(byDate),one=S.popTowns.length===1;$('#popT').textContent=one?S.popTowns[0]:t('inZone',{n:evs.length});$('#popL').innerHTML=evs.map(popItem).join('');$('#popZ').hidden=one}
+function closePop(){if($('#pop').hidden&&!S.sel)return;$('#pop').hidden=true;S.sel=null;drawPins()}
+function zoomSel(){const evs=E.filter(e=>S.sel&&S.sel.includes(e.id));if(!evs.length)return;const[cw]=box(),xs=evs.map(e=>e.x),ys=evs.map(e=>e.y);let dmin=1e9;
+ for(let i=0;i<evs.length;i++)for(let j=i+1;j<evs.length;j++){const d=Math.hypot(xs[i]-xs[j],ys[i]-ys[j]);if(d>0.5&&d<dmin)dmin=d}
+ V.cx=(Math.min(...xs)+Math.max(...xs))/2;V.cy=(Math.min(...ys)+Math.max(...ys))/2;V.w=Math.max(Math.max(...xs)-Math.min(...xs)+80,dmin<1e9?dmin*cw/40:V.w/3);closePop();apply()}
+function hot(id){document.querySelectorAll('#pins .pin').forEach(p=>{const c=CL[+p.dataset.c];p.classList.toggle('hot',!!(id&&c&&c.evs.some(e=>e.id===id)))})}
+function mapEvents(){const s=$('#map'),P=new Map();let mv=0,tgt=null;
+ const pick=p=>{const c=CL[+p.dataset.c];if(c)openPop(c.evs.map(x=>x.id),[...c.towns])};
+ s.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;$('#mhint').hidden=true;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1){mv=0;tgt=e.target.closest('.pin')}else tgt=null;try{s.setPointerCapture(e.pointerId)}catch(err){}});
+ s.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(P.size===1){mv+=Math.abs(dx)+Math.abs(dy);if(mv>6){V.cx-=dx*U;V.cy-=dy*U;apply()}}
+  else if(P.size===2){let o=null;for(const[k,v]of P)if(k!==e.pointerId)o=v;const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);mv=99;if(d0>0&&d1>0){V.cx-=dx/2*U;V.cy-=dy/2*U;zoomAt(d0/d1,(e.clientX+o.x)/2,(e.clientY+o.y)/2)}}
+  p.x=e.clientX;p.y=e.clientY});
+ const end=e=>{if(!P.has(e.pointerId))return;const single=P.size===1;P.delete(e.pointerId);if(e.type==='pointerup'&&single&&mv<=6){if(tgt)pick(tgt);else closePop()}if(!P.size)tgt=null};
+ s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+ s.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0016),e.clientX,e.clientY)},{passive:false});
+ s.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(p)}})}
+function setFull(on){$('#mapcard').classList.toggle('full',on);document.body.classList.toggle('lock',on||!!OPEN);$('#mFull').hidden=on;$('#mExit').hidden=!on;requestAnimationFrame(apply)}
+
+/* ---- sheets ---- */
+function show(sel){const el=$(sel);if(OPEN===el)return;if(OPEN)OPEN.hidden=true;OPEN=el;$('#scrim').hidden=false;el.hidden=false;el.scrollTop=0;document.body.classList.add('lock');if(KEYS)setTimeout(()=>{const x=el.querySelector('.xb');if(x)x.focus({preventScroll:true})},40)}
+let KEYS=false;addEventListener('keydown',()=>{KEYS=true},true);addEventListener('pointerdown',()=>{KEYS=false},true);
+function hide(fromHash){if(!OPEN)return;const el=OPEN;OPEN=null;el.hidden=true;$('#scrim').hidden=true;if(!$('#mapcard').classList.contains('full'))document.body.classList.remove('lock');
+ if(el.id==='dlg'){CUR=null;if(fromHash!==true&&E.some(e=>'#'+e.id===location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){try{location.hash=''}catch(e2){}}}}
+ if(LAST&&document.contains(LAST))LAST.focus({preventScroll:true});LAST=null}
+const row=(ic,lab,html)=>`<div class="row">${ICON(ic)}<div><span class="lab">${esc(lab)}</span>${html}</div></div>`;
+const dest=e=>e.venue?`${e.venue}, ${e.town}`:`${e.town}, Catalunya`;
+const shareText=e=>`${e.name[L]} · ${cap(fRange(e))} · ${dest(e)}\n${pageUrl(e)}`;
+function linksHTML(e){const items=(e.links||[]).filter(l=>okUrl(l.url)&&LINK_ICON[l.k]).map(l=>`<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON(LINK_ICON[l.k])}<span>${esc(l.label&&l.label[L]?l.label[L]:t('lk_'+l.k))}</span></a>`);
+ items.push(`<a class="lnk wide" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(e.photoQ||e.name[L])}" target="_blank" rel="noopener">${ICON('image')}<span>${esc(t('lk_gphotos'))}</span></a>`);
+ return `<div class="links"><h3>${esc(t('lLinks'))}</h3><div class="lgrid">${items.join('')}</div></div>`}
+function detailHTML(e){const q=encodeURIComponent,w=why(e);ARTN=2000;
+ const rows=[row('ticket',t('lPrice'),priceTag(e)+(w?`<p class="note">${esc(w)}</p>`:'')),row('pin',t('lWhere'),`<b>${esc(e.venue?e.venue+', '+e.town:e.town)}</b> <span class="mut">· ${esc(PROV[e.prov]||'')}</span><br><span class="mut">${esc(t('pl_'+e.place))}${e.km!=null&&S.home?' · '+esc(t('kmFrom',{n:Math.round(e.km),t:S.home[0]})):''}</span>`)];
+ if(e.time)rows.push(row('clock',t('lTime'),esc(e.time[L])));if(e.entry)rows.push(row('flag',t('lEntry'),esc(e.entry[L])));if(e.org)rows.push(row('users',t('lOrg'),esc(e.org)));
+ const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q(e.name[L])}&dates=${e.start.replace(/-/g,'')}/${addD(e.end,1).replace(/-/g,'')}&location=${q(dest(e))}&details=${q(e.desc[L]+'\n'+okUrl(e.src))}`;
+ return `<figure class="art">${art(e)}<figcaption>${esc(t('artCap'))}</figcaption></figure><h2 id="dT" class="dt">${esc(e.name[L])}</h2><p class="dwhen"><b>${esc(cap(fRange(e)))}</b> <span class="rel">· ${esc(rel(e))}</span></p>
+ ${e.status==='provisional'?`<p class="warn">${ICON('info')}<span>${esc(t('provNote'))}</span></p>`:''}<p class="ddesc">${esc(e.desc[L])}</p><div class="rows">${rows.join('')}</div>${linksHTML(e)}
+ ${(e.type==='rally'||e.type==='historic')&&e.place==='road'?`<p class="safe">${ICON('shield')}<span>${esc(t('safety'))}</span></p>`:''}
+ <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=${q(dest(e))}" target="_blank" rel="noopener">${ICON('nav')}${esc(t('dir'))}</a><a class="btn" href="${esc(gcal)}" target="_blank" rel="noopener">${ICON('cal')}Google Calendar</a><a class="btn" href="/ics/${L}/${esc(e.id)}.ics" rel="nofollow">${ICON('down')}${esc(t('ics'))}</a><a class="btn" href="https://wa.me/?text=${q(shareText(e))}" target="_blank" rel="noopener">${ICON('msg')}WhatsApp</a><button class="btn" type="button" data-act="copy">${ICON('copy')}${esc(t('copy'))}</button></div>
+ <p class="src">${esc(t('src'))}: ${okUrl(e.src)?`<a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.srcName)} ${ICON('ext')}</a>`:esc(e.srcName)} · ${esc(t('checked',{d:fShort(e.checked||CHECKED)+' '+pd(e.checked||CHECKED).getFullYear()}))}</p>`}
+function fillDetail(id){const e=E.find(x=>x.id===id);if(!e)return;$('#dK').innerHTML=ICON(TYPE_ICON[e.type])+esc(t('t_'+e.type));$('#dB').innerHTML=detailHTML(e)}
+function openDetail(id,push){const e=E.find(x=>x.id===id);if(!e)return;if(!OPEN)LAST=document.activeElement;CUR=id;fillDetail(id);show('#dlg');if(push!==false){try{if(location.hash!=='#'+id)location.hash=id}catch(err){}}}
+function icsText(e){const f=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Trams.cat//CA','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${e.id}@trams.cat`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${e.start.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${addD(e.end,1).replace(/-/g,'')}`,`SUMMARY:${f(e.name[L])}`,`LOCATION:${f(dest(e))}`,`DESCRIPTION:${f(e.desc[L]+'\n'+okUrl(e.src))}`,'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function toast(m){const el=$('#toast');el.textContent=m;el.hidden=false;clearTimeout(TT);TT=setTimeout(()=>{el.hidden=true},2200)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(err){try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?t('copied'):t('copyFail'))}catch(e2){toast(t('copyFail'))}}}
+async function detailAct(ev){const b=ev.target.closest('[data-act]');if(!b)return;const e=E.find(x=>x.id===CUR);if(!e)return;
+ if(b.dataset.act==='copy')copy(shareText(e));}
+
+/* ---- filters ---- */
+function renderFilters(){const chip=(g,v,label,icon,on)=>`<button type="button" class="chip" data-g="${g}" data-v="${v}" aria-pressed="${on}">${icon||''}${esc(label)}</button>`;
+ $('#fB').innerHTML=`<fieldset><legend>${esc(t('fWhen'))}</legend><div class="chips wrap">${chip('quick','wk',t('weekend'),'',S.quick==='wk')}${chip('quick','30',t('d30'),'',S.quick==='30')}</div><div class="two"><label>${esc(t('fFrom'))}<input type="date" id="fFrom" value="${S.from}" min="${TODAY}"></label><label>${esc(t('fTo'))}<input type="date" id="fTo" value="${S.to}" min="${TODAY}"></label></div></fieldset>
+ <fieldset><legend>${esc(t('fType'))}</legend><div class="chips wrap">${TYPES.map(v=>chip('types',v,t('t_'+v),ICON(TYPE_ICON[v]),S.types.has(v))).join('')}</div></fieldset>
+ <fieldset><legend>${esc(t('fPrice'))}</legend><div class="chips wrap">${PRICES.map(v=>chip('prices',v,t('p_'+v),`<span class="dot pr-${v}"></span>`,S.prices.has(v))).join('')}</div></fieldset>
+ <fieldset><legend>${esc(t('fPlace'))}</legend><div class="chips wrap">${PLACES.map(v=>chip('places',v,t('pl_'+v),ICON(PLACE_ICON[v]),S.places.has(v))).join('')}</div></fieldset>
+ <fieldset><legend>${esc(t('fProv'))}</legend><div class="chips wrap">${PROVS.map(v=>chip('provs',v,PROV[v],'',S.provs.has(v))).join('')}</div></fieldset>
+ <fieldset><legend><label for="town">${esc(t('fHome'))}</label></legend><input id="town" list="townlist" autocomplete="off" placeholder="${esc(t('homePh'))}" value="${esc(S.home?S.home[0]:'')}"><p class="hint" id="townHint">${S.home?esc(t('homeOk',{t:S.home[0]})):''}</p>
+ <p class="lab" style="margin-top:10px">${esc(t('fRadius'))}</p><div class="chips wrap">${[25,50,100,999].map(r=>chip('radius',r,r===999?t('any'):r+' km','',S.radius===r)).join('')}</div></fieldset>`;syncFilters()}
+function syncFilters(){document.querySelectorAll('#fB [data-g]').forEach(b=>{const g=b.dataset.g,v=b.dataset.v;b.setAttribute('aria-pressed',g==='quick'?S.quick===v:g==='radius'?S.radius===+v:S[g].has(v))});$('#fShow').textContent=t('show',{n:countText(VIS.length)})}
+function openFilters(focus){if(!OPEN)LAST=document.activeElement;renderFilters();show('#fdlg');if(focus==='town')setTimeout(()=>{const x=$('#town');if(x)x.focus()},80)}
+function filterClick(ev){const b=ev.target.closest('[data-g]');if(!b)return;const g=b.dataset.g,v=b.dataset.v;
+ if(g==='quick'){S.quick=S.quick===v?'':v;if(S.quick){S.from=S.to='';$('#fFrom').value=$('#fTo').value=''}}
+ else if(g==='radius'){S.radius=+v;store.set('radius',S.radius);if(S.radius<999&&!S.home)$('#townHint').textContent=t('homeNeed')}
+ else{const set=S[g];set.has(v)?set.delete(v):set.add(v)}render()}
+function filterInput(ev){const el=ev.target;if(el.id==='fFrom'||el.id==='fTo'){S[el.id==='fFrom'?'from':'to']=el.value;if(el.value)S.quick='';render()}
+ else if(el.id==='town'){const n=norm(el.value),hint=$('#townHint');if(!n){S.home=null;store.set('home',null);hint.textContent=''}else{const m=M.towns.find(x=>norm(x[0])===n);if(m){S.home=m;store.set('home',m[0]);hint.textContent=t('homeOk',{t:m[0]})}else{S.home=null;hint.textContent=n.length>2?t('homeBad'):''}}render()}}
+function clearAll(){S.q='';$('#q').value='';S.quick=S.from=S.to='';S.types.clear();S.prices.clear();S.places.clear();S.provs.clear();S.radius=999;store.set('radius',null);render()}
+function removeTok(k){const[g,v]=k.split(':');
+ if(g==='q'){S.q='';$('#q').value=''}else if(g==='quick')S.quick='';else if(g==='from')S.from='';else if(g==='to')S.to='';
+ else if(g==='home'){S.home=null;S.radius=999;store.set('home',null);store.set('radius',null)}else if(v)S[g].delete(v);else S[g].clear();render()}
+
+function renderStatic(){document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+ document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=t(el.dataset.ph)});
+ document.querySelectorAll('[data-al]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.al));el.title=t(el.dataset.al)});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+ $('#map').setAttribute('aria-label',t('mapAria'));
+ document.querySelectorAll('#rl text').forEach(x=>{x.textContent=t('r_'+x.dataset.r)});
+ $('#lead').textContent=t('lead',{n:E.filter(e=>e.end>=TODAY).length});
+ $('#legend').innerHTML=PRICES.map(p=>`<span class="pr-${p}"><i class="dot"></i><em>${esc(t('p_'+p))}</em></span>`).join('');
+ $('#gTypes').innerHTML=TYPES.map(k=>`<li><span class="ic">${ICON(TYPE_ICON[k])}</span><div><b>${esc(t('t_'+k))}</b><p>${esc(t('td_'+k))}</p></div></li>`).join('');
+ $('#gPrices').innerHTML=PRICES.map(p=>`<li><span class="tag pr-${p}"><span class="dot"></span>${esc(t('p_'+p))}</span><p>${esc(t('pd_'+p))}</p></li>`).join('');
+ $('#gSafe').innerHTML=[1,2,3,4,5].map(i=>`<li>${esc(t('s'+i))}</li>`).join('');
+ $('#gDataTxt').textContent=CHECKED?t('dataTxt',{d:fDay(CHECKED)}):''}
+function setLang(l){L=l;store.set('lang',l);renderStatic();renderNext();render();if(OPEN&&OPEN.id==='dlg'&&CUR)fillDetail(CUR);if(OPEN&&OPEN.id==='fdlg')renderFilters();if(!$('#pop').hidden&&S.sel)fillPop()}
+
+function wire(){
+ $('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==L)setLang(b.dataset.l)});
+ $('#brand').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+ $('#guideBtn').addEventListener('click',()=>$('#guia').scrollIntoView({behavior:'smooth'}));
+ $('#q').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
+ $('#openF').addEventListener('click',()=>openFilters());
+ $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;
+  if(k==='wk'||k==='30'){S.quick=S.quick===k?'':k;S.from=S.to=''}else if(k==='free')S.prices=isFree()?new Set():new Set(['free','likely']);else if(k==='street')S.places=isStreet()?new Set():new Set(['road','urban']);else if(k==='near'){openFilters('town');return}render()});
+ $('#count').addEventListener('click',e=>{const b=e.target.closest('.tok');if(b)removeTok(b.dataset.k)});
+ $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.view=b.dataset.v;document.querySelectorAll('.seg [data-v]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render()});
+ $('#sort').addEventListener('change',e=>{S.sort=e.target.value;render()});
+ const fromList=e=>{const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='clear')clearAll();if(a.dataset.act==='range'){S.quick='';S.from=a.dataset.a;S.to=a.dataset.b;render()}return}const c=e.target.closest('[data-id]');if(c)openDetail(c.dataset.id)};
+ $('#list').addEventListener('click',fromList);
+ $('#cal').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){S.day=S.day===d.dataset.d?'':d.dataset.d;render();return}const m=e.target.closest('[data-m]');if(m&&!m.disabled){S.month=m.dataset.m;S.day='';render();return}fromList(e)});
+ $('#list').addEventListener('mouseover',e=>{const c=e.target.closest('.card');hot(c?c.dataset.id:null)});$('#list').addEventListener('mouseleave',()=>hot(null));
+ $('#next').addEventListener('click',()=>openDetail($('#next').dataset.id));
+ $('#popL').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)openDetail(c.dataset.id)});
+ $('#popX').addEventListener('click',closePop);$('#popZ').addEventListener('click',zoomSel);
+ $('#zin').addEventListener('click',()=>zoomBy(.6));$('#zout').addEventListener('click',()=>zoomBy(1.65));$('#zfit').addEventListener('click',()=>{closePop();fit()});
+ $('#mFull').addEventListener('click',()=>setFull(true));$('#mExit').addEventListener('click',()=>setFull(false));
+ $('#scrim').addEventListener('click',()=>hide());$('#dX').addEventListener('click',()=>hide());$('#fX').addEventListener('click',()=>hide());
+ $('#fB').addEventListener('click',filterClick);$('#fB').addEventListener('input',filterInput);$('#fB').addEventListener('change',filterInput);
+ $('#fReset').addEventListener('click',()=>{clearAll();renderFilters()});$('#fShow').addEventListener('click',()=>hide());
+ $('#dB').addEventListener('click',detailAct);
+ addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&E.some(e=>e.id===id))openDetail(id,false);else if(OPEN&&OPEN.id==='dlg')hide(true)});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(OPEN)hide();else if($('#mapcard').classList.contains('full'))setFull(false);else closePop();return}
+  if(ev.key==='Tab'&&OPEN){const f=[...OPEN.querySelectorAll('a[href],button:not([disabled]),input,select')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
+ mapEvents()}
+
+window.__tc={art};
+renderStatic();
+Promise.all(['events.json','map.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}))).then(([d,m])=>{
+ M=m;CHECKED=d.checked||'';
+ E=(d.events||[]).filter(e=>e&&e.id&&e.start&&e.end&&e.name&&e.desc&&TYPES.includes(e.type)&&PRICES.includes(e.price)&&PLACES.includes(e.place)&&isFinite(e.lon)&&isFinite(e.lat)).map(e=>{const[x,y]=xy(e.lon,e.lat);return Object.assign({},e,{x,y,_s:norm([e.name.ca,e.name.es,e.town,e.venue,e.org].join(' '))})});
+ const h=store.get('home');if(h){const tw=M.towns.find(x=>x[0]===h);if(tw)S.home=tw}
+ const r=+store.get('radius');if([25,50,100].includes(r))S.radius=r;
+ $('#townlist').innerHTML=M.towns.map(x=>`<option value="${esc(x[0])}"></option>`).join('');
+ buildMap();renderStatic();renderNext();wire();fit();render();
+ if(window.ResizeObserver)new ResizeObserver(()=>apply()).observe($('#map'));else addEventListener('resize',apply);
+ const hid=location.hash.slice(1);if(hid&&E.some(e=>e.id===hid))openDetail(hid,false);
+ 
+}).catch(()=>{$('#list').innerHTML=`<p class="empty">${esc(t('err'))}</p>`});
+}
+</script>
+</body>
+</html>
