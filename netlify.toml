@@ -1,7 +1,11 @@
 # Netlify publica la carpeta public tal cual: no hay paso de compilación.
 # Las páginas se generan antes de subir los cambios con: python3 build.py
 [build]
+  # La web está en la raíz del repositorio (esto anula la carpeta base que se ponga en Netlify)
+  base = "/"
   publish = "public"
+  # No hay que compilar nada: las páginas ya se generan con build.py antes de subirlas
+  command = "echo 'Sin compilacion: se publica la carpeta public'"
 
 [[headers]]
   for = "/ics/*"
