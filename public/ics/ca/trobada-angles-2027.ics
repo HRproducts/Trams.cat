@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trams.cat//CA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:trobada-angles-2027@trams.cat
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:XXX Trobada de Clàssics d'Anglès
+LOCATION:Anglès\, Catalunya
+DESCRIPTION:Trobada de vehicles clàssics a Anglès\, amb el sorteig d'un R
+ enault 5.\nhttps://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/
+ xxx-trobada-de-classics-dangles/324837.html
+URL:https://trams-cat.netlify.app/ca/trobada-angles-2027/
+END:VEVENT
+END:VCALENDAR

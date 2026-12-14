@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hivern-2027@trams.cat
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:23º Rallye d'Hivern
 LOCATION:Viladrau\, Catalunya
 DESCRIPTION:El rally de regularidad para clásicos que abre la temporada\, 
  por carreteras del Montseny y las Guilleries con base en Viladrau.\nhttps:
- //rallyguide.com/en/rallies/calendar-2027
+ //www.fiva.org/en/event/1159
 URL:https://trams-cat.netlify.app/es/hivern-2027/
 END:VEVENT
 END:VCALENDAR

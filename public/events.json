@@ -1,313 +1,6 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "events": [
-  {
-   "id": "mercat-osona-2026",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "type": "meet",
-   "place": "circuit",
-   "price": "free",
-   "status": "confirmed",
-   "town": "Vic",
-   "venue": "Circuit d'Osona",
-   "name": {
-    "ca": "Mercat Clàssic i de Competició",
-    "es": "Mercado Clásico y de Competición"
-   },
-   "desc": {
-    "ca": "Fira de vehicles clàssics, competició, recanvis i col·leccionisme al Circuit d'Osona.",
-    "es": "Feria de vehículos clásicos, competición, recambios y coleccionismo en el Circuit d'Osona."
-   },
-   "time": {
-    "ca": "De 10 a 18 h",
-    "es": "De 10 a 18 h"
-   },
-   "entry": null,
-   "priceNote": {
-    "ca": "Entrada gratuïta",
-    "es": "Entrada gratuita"
-   },
-   "priceWhy": null,
-   "org": "Escuderia Osona i Circuit d'Osona",
-   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/mercat-classic-i-de-competicio-al-circuit-dosona/323149.html",
-   "srcName": "FCVH",
-   "more": [],
-   "checked": "2026-11-29",
-   "lon": 2.2343,
-   "lat": 41.922,
-   "prov": "08",
-   "links": [],
-   "photoQ": "Mercat Clàssic i de Competició Circuit d'Osona"
-  },
-  {
-   "id": "rallysprint-racc-2026",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "type": "rallysprint",
-   "place": "circuit",
-   "price": "paid",
-   "status": "confirmed",
-   "town": "Montmeló",
-   "venue": "Circuit de Barcelona-Catalunya",
-   "name": {
-    "ca": "7è Ral·lisprint RACC Circuit de Barcelona-Catalunya",
-    "es": "7º Rallysprint RACC Circuit de Barcelona-Catalunya"
-   },
-   "desc": {
-    "ca": "Última prova del Trofeu de Catalunya de Ral·lisprints d'asfalt, dins del circuit. Els ingressos van a La Marató de 3Cat.",
-    "es": "Última prueba del Trofeo de Catalunya de Rallysprints de asfalto, dentro del circuito. Los ingresos van a La Marató de 3Cat."
-   },
-   "time": null,
-   "entry": null,
-   "priceNote": {
-    "ca": "Des de 5 € (diumenge 13)",
-    "es": "Desde 5 € (domingo 13)"
-   },
-   "priceWhy": null,
-   "org": "RACC Motor Sport",
-   "src": "https://motorsport.racc.es/rallysprint-racc/2026/",
-   "srcName": "RACC Motorsport",
-   "more": [],
-   "checked": "2026-11-29",
-   "lon": 2.2611,
-   "lat": 41.57,
-   "prov": "08",
-   "links": [
-    {
-     "k": "tickets",
-     "url": "https://tickets.oneboxtds.com/circuitcat/events"
-    },
-    {
-     "k": "doc",
-     "url": "https://motorsport.racc.es/rallysprint-racc/2026/informacion-practica.php",
-     "label": {
-      "ca": "Informació pràctica",
-      "es": "Información práctica"
-     }
-    },
-    {
-     "k": "web",
-     "url": "https://www.circuitcat.com/es/eventos/rallysprint-racc-circuit-de-barcelona-catalunya-2026/",
-     "label": {
-      "ca": "Web del Circuit",
-      "es": "Web del Circuit"
-     }
-    },
-    {
-     "k": "ig",
-     "url": "https://www.instagram.com/rallyracc/"
-    },
-    {
-     "k": "fb",
-     "url": "https://www.facebook.com/RallyRaccCatalunya"
-    },
-    {
-     "k": "x",
-     "url": "https://twitter.com/RallyRACC"
-    },
-    {
-     "k": "yt",
-     "url": "https://www.youtube.com/user/ClubRACC"
-    }
-   ],
-   "photoQ": "RallySprint RACC Circuit de Barcelona-Catalunya"
-  },
-  {
-   "id": "slalom-osona-2026",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "type": "slalom",
-   "place": "circuit",
-   "price": "likely",
-   "status": "confirmed",
-   "town": "Vic",
-   "venue": "Circuit d'Osona",
-   "name": {
-    "ca": "I Slalom Clàssic Osona",
-    "es": "I Slalom Clásico Osona"
-   },
-   "desc": {
-    "ca": "Eslàlom per a cotxes clàssics al Circuit d'Osona, el mateix dia i al mateix lloc que el Mercat Clàssic.",
-    "es": "Eslalon para coches clásicos en el Circuit d'Osona, el mismo día y en el mismo lugar que el Mercado Clásico."
-   },
-   "time": {
-    "ca": "De 9 a 15 h",
-    "es": "De 9 a 15 h"
-   },
-   "entry": {
-    "ca": "Inscripció: 140 € per vehicle.",
-    "es": "Inscripción: 140 € por vehículo."
-   },
-   "priceNote": null,
-   "priceWhy": {
-    "ca": "Coincideix amb el Mercat Clàssic, que té entrada gratuïta al mateix circuit. El preu per veure l'eslàlom no està confirmat.",
-    "es": "Coincide con el Mercado Clásico, que tiene entrada gratuita en el mismo circuito. El precio para ver el eslalon no está confirmado."
-   },
-   "org": "Classics Rent Services",
-   "src": "https://www.classicsrentservices.com/es/",
-   "srcName": "Classics Rent Services",
-   "more": [],
-   "checked": "2026-11-29",
-   "lon": 2.2343,
-   "lat": 41.922,
-   "prov": "08",
-   "links": [
-    {
-     "k": "web",
-     "url": "https://www.classicsrentservices.com/es/calendario-de-competiciones/i-slalom-classic-osona/"
-    },
-    {
-     "k": "ig",
-     "url": "https://www.instagram.com/classicsrentservices/"
-    },
-    {
-     "k": "fb",
-     "url": "https://www.facebook.com/crsacve/"
-    }
-   ],
-   "photoQ": "Slalom clàssic Circuit d'Osona"
-  },
-  {
-   "id": "volcans-2026",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "type": "regularity",
-   "place": "road",
-   "price": "likely",
-   "status": "confirmed",
-   "town": "Olot",
-   "venue": null,
-   "name": {
-    "ca": "XXII Clàssic dels Volcans",
-    "es": "XXII Clàssic dels Volcans"
-   },
-   "desc": {
-    "ca": "Ral·li de regularitat per a cotxes i motos clàssics amb base a Olot, per carreteres obertes al trànsit. No és de velocitat: guanya qui manté millor la mitjana.",
-    "es": "Rally de regularidad para coches y motos clásicos con base en Olot, por carreteras abiertas al tráfico. No es de velocidad: gana quien mantiene mejor la media."
-   },
-   "time": null,
-   "entry": {
-    "ca": "Vehicles fabricats entre 1947 i 1999.",
-    "es": "Vehículos fabricados entre 1947 y 1999."
-   },
-   "priceNote": null,
-   "priceWhy": null,
-   "org": "Cerdanya Racing",
-   "src": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/",
-   "srcName": "Cerdanya Racing",
-   "more": [],
-   "checked": "2026-11-29",
-   "lon": 2.4954,
-   "lat": 42.1746,
-   "prov": "17",
-   "links": [
-    {
-     "k": "web",
-     "url": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/"
-    },
-    {
-     "k": "doc",
-     "url": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/informacio/",
-     "label": {
-      "ca": "Informació de la prova",
-      "es": "Información de la prueba"
-     }
-    },
-    {
-     "k": "form",
-     "url": "https://www.cerdanyaracing.com/ca/classic-dels-volcans/inscripcions-xxii-classic-dels-volcans/"
-    },
-    {
-     "k": "ig",
-     "url": "https://www.instagram.com/cerdanyaracing/"
-    },
-    {
-     "k": "fb",
-     "url": "https://www.facebook.com/Cerdanya-Racing-Club-Esportiu-1546700215631577/"
-    },
-    {
-     "k": "x",
-     "url": "https://twitter.com/cerdanyar"
-    }
-   ],
-   "photoQ": "Clàssic dels Volcans Olot"
-  },
-  {
-   "id": "trobada-pais-cava-2026",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "type": "meet",
-   "place": "tbc",
-   "price": "likely",
-   "status": "confirmed",
-   "town": "Sant Llorenç d'Hortons",
-   "venue": null,
-   "name": {
-    "ca": "8a Trobada de Cotxes Clàssics del Motor Club País del Cava",
-    "es": "8º Encuentro de Coches Clásicos del Motor Club País del Cava"
-   },
-   "desc": {
-    "ca": "Trobada de cotxes de més de 30 anys i models mítics a l'Alt Penedès.",
-    "es": "Concentración de coches de más de 30 años y modelos míticos en el Alt Penedès."
-   },
-   "time": null,
-   "entry": {
-    "ca": "Inscripció de vehicles: 12 €.",
-    "es": "Inscripción de vehículos: 12 €."
-   },
-   "priceNote": null,
-   "priceWhy": null,
-   "org": "Motor Club País del Cava",
-   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/8a-trobada-de-cotxes-classics-del-motor-club-pais-del-cava/324705.html",
-   "srcName": "FCVH",
-   "more": [],
-   "checked": "2026-11-29",
-   "lon": 1.8349,
-   "lat": 41.4701,
-   "prov": "08",
-   "links": [],
-   "photoQ": "Trobada cotxes clàssics Sant Llorenç d'Hortons"
-  },
-  {
-   "id": "trobada-santa-coloma-2026",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "type": "meet",
-   "place": "urban",
-   "price": "likely",
-   "status": "confirmed",
-   "town": "Santa Coloma de Queralt",
-   "venue": "Plaça Major",
-   "name": {
-    "ca": "Trobada solidària de clàssics per La Marató",
-    "es": "Encuentro solidario de clásicos por La Marató"
-   },
-   "desc": {
-    "ca": "Trobada de vehicles de més de 30 anys a la Plaça Major. Esmorzar solidari de 10 €, dels quals 3 € van a La Marató de 3Cat.",
-    "es": "Concentración de vehículos de más de 30 años en la Plaça Major. Desayuno solidario de 10 €, de los que 3 € van a La Marató de 3Cat."
-   },
-   "time": {
-    "ca": "De 10 a 13 h",
-    "es": "De 10 a 13 h"
-   },
-   "entry": {
-    "ca": "Inscripció obligatòria fins al 6 de desembre.",
-    "es": "Inscripción obligatoria hasta el 6 de diciembre."
-   },
-   "priceNote": null,
-   "priceWhy": null,
-   "org": "Club Clàssics Barcelona Ciutat",
-   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/trobada-solidaria-de-vehicles-classics-a-benefici-de-la-marato-de-3cat/324709.html",
-   "srcName": "FCVH",
-   "more": [],
-   "checked": "2026-11-29",
-   "lon": 1.3959,
-   "lat": 41.5462,
-   "prov": "43",
-   "links": [],
-   "photoQ": "Trobada vehicles clàssics Santa Coloma de Queralt"
-  },
   {
    "id": "eslalom-montblanc-2026",
    "start": "2026-12-19",
@@ -340,7 +33,7 @@
    "src": "https://escuderiatram.com/2026/11/02/3r-eslalom-de-nadal-montblanc/",
    "srcName": "Escuderia Tramsport",
    "more": [],
-   "checked": "2026-11-29",
+   "checked": "2026-12-14",
    "lon": 1.1552,
    "lat": 41.3627,
    "prov": "43",
@@ -397,7 +90,7 @@
    "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/11a-trobada-de-vespes-i-sidecars/324687.html",
    "srcName": "FCVH",
    "more": [],
-   "checked": "2026-11-29",
+   "checked": "2026-12-14",
    "lon": 2.1549,
    "lat": 41.4992,
    "prov": "08",
@@ -455,7 +148,7 @@
    "type": "regularity",
    "place": "road",
    "price": "likely",
-   "status": "provisional",
+   "status": "confirmed",
    "town": "Viladrau",
    "venue": null,
    "name": {
@@ -471,14 +164,18 @@
    "priceNote": null,
    "priceWhy": null,
    "org": "RallyClassics",
-   "src": "https://rallyguide.com/en/rallies/calendar-2027",
-   "srcName": "Rallyguide",
+   "src": "https://www.fiva.org/en/event/1159",
+   "srcName": "FIVA",
    "more": [],
-   "checked": "2026-11-29",
+   "checked": "2026-12-14",
    "lon": 2.3724,
    "lat": 41.8451,
    "prov": "17",
    "links": [
+    {
+     "k": "web",
+     "url": "https://rallyclassics.club/eng/eventos/xxiii-rallye-hivern-viladrau-2027-eng/"
+    },
     {
      "k": "web",
      "url": "https://rallyclassics.club/"
@@ -497,6 +194,39 @@
     }
    ],
    "photoQ": "Rallye d'Hivern Viladrau"
+  },
+  {
+   "id": "trobada-angles-2027",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "type": "meet",
+   "place": "urban",
+   "price": "likely",
+   "status": "confirmed",
+   "town": "Anglès",
+   "venue": null,
+   "name": {
+    "ca": "XXX Trobada de Clàssics d'Anglès",
+    "es": "XXX Encuentro de Clásicos de Anglès"
+   },
+   "desc": {
+    "ca": "Trobada de vehicles clàssics a Anglès, amb el sorteig d'un Renault 5.",
+    "es": "Concentración de vehículos clásicos en Anglès, con el sorteo de un Renault 5."
+   },
+   "time": null,
+   "entry": null,
+   "priceNote": null,
+   "priceWhy": null,
+   "org": "Anglès Racing & Clàssics",
+   "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/xxx-trobada-de-classics-dangles/324837.html",
+   "srcName": "FCVH",
+   "more": [],
+   "checked": "2026-12-14",
+   "lon": 2.6371,
+   "lat": 41.9452,
+   "prov": "17",
+   "links": [],
+   "photoQ": "Trobada de clàssics Anglès"
   },
   {
    "id": "trobada-torrelles-2027",
@@ -530,7 +260,7 @@
    "src": "https://www.fcvh.cat/ca/automocio/fcvh/sortides-concentracions/11a-trobada-de-vehicles-classics/324710.html",
    "srcName": "FCVH",
    "more": [],
-   "checked": "2026-11-29",
+   "checked": "2026-12-14",
    "lon": 1.972,
    "lat": 41.3566,
    "prov": "08",
@@ -734,7 +464,7 @@
    "src": "https://www.rallyeshillclimbs.com/post/s-cer-2027-calendario-calendar",
    "srcName": "Rallyes & Hillclimbs",
    "more": [],
-   "checked": "2026-11-29",
+   "checked": "2026-12-14",
    "lon": 1.1451,
    "lat": 41.0792,
    "prov": "43",
